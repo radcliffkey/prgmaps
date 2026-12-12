@@ -1,0 +1,1628 @@
+[
+ {
+  "ku_kod": 602582,
+  "ku_nazev": "Benice",
+  "area_ha": 276.8,
+  "pop_2025": 754,
+  "shares": [
+   {
+    "mc_kod": 538078,
+    "mc_nazev": "Praha-Benice",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 730556,
+  "ku_nazev": "Bohnice",
+  "area_ha": 466.2,
+  "pop_2025": 16432,
+  "shares": [
+   {
+    "mc_kod": 500208,
+    "mc_nazev": "Praha 8",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 727873,
+  "ku_nazev": "Braník",
+  "area_ha": 439.2,
+  "pop_2025": 18435,
+  "shares": [
+   {
+    "mc_kod": 500119,
+    "mc_nazev": "Praha 4",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 730106,
+  "ku_nazev": "Bubeneč",
+  "area_ha": 444.1,
+  "pop_2025": 24025,
+  "shares": [
+   {
+    "mc_kod": 500186,
+    "mc_nazev": "Praha 7",
+    "share": 0.5122
+   },
+   {
+    "mc_kod": 500178,
+    "mc_nazev": "Praha 6",
+    "share": 0.4878
+   }
+  ]
+ },
+ {
+  "ku_kod": 601527,
+  "ku_nazev": "Běchovice",
+  "area_ha": 683.1,
+  "pop_2025": 2606,
+  "shares": [
+   {
+    "mc_kod": 538060,
+    "mc_nazev": "Praha-Běchovice",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 729582,
+  "ku_nazev": "Břevnov",
+  "area_ha": 523.8,
+  "pop_2025": 26669,
+  "shares": [
+   {
+    "mc_kod": 500178,
+    "mc_nazev": "Praha 6",
+    "share": 0.9988
+   },
+   {
+    "mc_kod": 500143,
+    "mc_nazev": "Praha 5",
+    "share": 0.0012
+   }
+  ]
+ },
+ {
+  "ku_kod": 614131,
+  "ku_nazev": "Březiněves",
+  "area_ha": 338.4,
+  "pop_2025": 2230,
+  "shares": [
+   {
+    "mc_kod": 538124,
+    "mc_nazev": "Praha-Březiněves",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 728225,
+  "ku_nazev": "Chodov",
+  "area_ha": 741.8,
+  "pop_2025": 54310,
+  "shares": [
+   {
+    "mc_kod": 547034,
+    "mc_nazev": "Praha 11",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 652393,
+  "ku_nazev": "Cholupice",
+  "area_ha": 636.3,
+  "pop_2025": 1041,
+  "shares": [
+   {
+    "mc_kod": 547107,
+    "mc_nazev": "Praha 12",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 729272,
+  "ku_nazev": "Dejvice",
+  "area_ha": 739.2,
+  "pop_2025": 24361,
+  "shares": [
+   {
+    "mc_kod": 500178,
+    "mc_nazev": "Praha 6",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 730599,
+  "ku_nazev": "Dolní Chabry",
+  "area_ha": 499.3,
+  "pop_2025": 5624,
+  "shares": [
+   {
+    "mc_kod": 547301,
+    "mc_nazev": "Praha-Dolní Chabry",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 732541,
+  "ku_nazev": "Dolní Měcholupy",
+  "area_ha": 465.6,
+  "pop_2025": 4593,
+  "shares": [
+   {
+    "mc_kod": 547379,
+    "mc_nazev": "Praha-Dolní Měcholupy",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 629952,
+  "ku_nazev": "Dolní Počernice",
+  "area_ha": 575.7,
+  "pop_2025": 3024,
+  "shares": [
+   {
+    "mc_kod": 538175,
+    "mc_nazev": "Praha-Dolní Počernice",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 633330,
+  "ku_nazev": "Dubeč",
+  "area_ha": 859.3,
+  "pop_2025": 4281,
+  "shares": [
+   {
+    "mc_kod": 538205,
+    "mc_nazev": "Praha-Dubeč",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 731234,
+  "ku_nazev": "Hloubětín",
+  "area_ha": 544.7,
+  "pop_2025": 16126,
+  "shares": [
+   {
+    "mc_kod": 547361,
+    "mc_nazev": "Praha 14",
+    "share": 0.6906
+   },
+   {
+    "mc_kod": 500216,
+    "mc_nazev": "Praha 9",
+    "share": 0.2985
+   },
+   {
+    "mc_kod": 500224,
+    "mc_nazev": "Praha 10",
+    "share": 0.0108
+   }
+  ]
+ },
+ {
+  "ku_kod": 728837,
+  "ku_nazev": "Hlubočepy",
+  "area_ha": 607.3,
+  "pop_2025": 26622,
+  "shares": [
+   {
+    "mc_kod": 500143,
+    "mc_nazev": "Praha 5",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 727857,
+  "ku_nazev": "Hodkovičky",
+  "area_ha": 208.1,
+  "pop_2025": 4238,
+  "shares": [
+   {
+    "mc_kod": 500119,
+    "mc_nazev": "Praha 4",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 730122,
+  "ku_nazev": "Holešovice",
+  "area_ha": 468.9,
+  "pop_2025": 41188,
+  "shares": [
+   {
+    "mc_kod": 500186,
+    "mc_nazev": "Praha 7",
+    "share": 0.9943
+   },
+   {
+    "mc_kod": 500054,
+    "mc_nazev": "Praha 1",
+    "share": 0.0057
+   }
+  ]
+ },
+ {
+  "ku_kod": 750573,
+  "ku_nazev": "Holyně",
+  "area_ha": 192.7,
+  "pop_2025": 507,
+  "shares": [
+   {
+    "mc_kod": 539678,
+    "mc_nazev": "Praha-Slivenec",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 732583,
+  "ku_nazev": "Horní Měcholupy",
+  "area_ha": 224.8,
+  "pop_2025": 16550,
+  "shares": [
+   {
+    "mc_kod": 547387,
+    "mc_nazev": "Praha 15",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 643777,
+  "ku_nazev": "Horní Počernice",
+  "area_ha": 1694.1,
+  "pop_2025": 17899,
+  "shares": [
+   {
+    "mc_kod": 538213,
+    "mc_nazev": "Praha 20",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 731722,
+  "ku_nazev": "Hostavice",
+  "area_ha": 197.5,
+  "pop_2025": 3882,
+  "shares": [
+   {
+    "mc_kod": 547361,
+    "mc_nazev": "Praha 14",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 732052,
+  "ku_nazev": "Hostivař",
+  "area_ha": 799.6,
+  "pop_2025": 19477,
+  "shares": [
+   {
+    "mc_kod": 547387,
+    "mc_nazev": "Praha 15",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 727121,
+  "ku_nazev": "Hradčany",
+  "area_ha": 151.4,
+  "pop_2025": 1838,
+  "shares": [
+   {
+    "mc_kod": 500054,
+    "mc_nazev": "Praha 1",
+    "share": 0.6927
+   },
+   {
+    "mc_kod": 500178,
+    "mc_nazev": "Praha 6",
+    "share": 0.3073
+   }
+  ]
+ },
+ {
+  "ku_kod": 731765,
+  "ku_nazev": "Hrdlořezy",
+  "area_ha": 195.6,
+  "pop_2025": 2859,
+  "shares": [
+   {
+    "mc_kod": 500216,
+    "mc_nazev": "Praha 9",
+    "share": 0.9209
+   },
+   {
+    "mc_kod": 500224,
+    "mc_nazev": "Praha 10",
+    "share": 0.0791
+   }
+  ]
+ },
+ {
+  "ku_kod": 728233,
+  "ku_nazev": "Háje",
+  "area_ha": 236.0,
+  "pop_2025": 23313,
+  "shares": [
+   {
+    "mc_kod": 547034,
+    "mc_nazev": "Praha 11",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 773395,
+  "ku_nazev": "Hájek u Uhříněvsi",
+  "area_ha": 294.2,
+  "pop_2025": 673,
+  "shares": [
+   {
+    "mc_kod": 538931,
+    "mc_nazev": "Praha 22",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 728730,
+  "ku_nazev": "Jinonice",
+  "area_ha": 616.0,
+  "pop_2025": 7921,
+  "shares": [
+   {
+    "mc_kod": 500143,
+    "mc_nazev": "Praha 5",
+    "share": 0.8854
+   },
+   {
+    "mc_kod": 539694,
+    "mc_nazev": "Praha 13",
+    "share": 0.1146
+   }
+  ]
+ },
+ {
+  "ku_kod": 727008,
+  "ku_nazev": "Josefov",
+  "area_ha": 8.8,
+  "pop_2025": 1238,
+  "shares": [
+   {
+    "mc_kod": 500054,
+    "mc_nazev": "Praha 1",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 728438,
+  "ku_nazev": "Kamýk",
+  "area_ha": 253.5,
+  "pop_2025": 19787,
+  "shares": [
+   {
+    "mc_kod": 547107,
+    "mc_nazev": "Praha 12",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 730955,
+  "ku_nazev": "Karlín",
+  "area_ha": 215.7,
+  "pop_2025": 14151,
+  "shares": [
+   {
+    "mc_kod": 500208,
+    "mc_nazev": "Praha 8",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 731641,
+  "ku_nazev": "Kbely",
+  "area_ha": 600.6,
+  "pop_2025": 8148,
+  "shares": [
+   {
+    "mc_kod": 547344,
+    "mc_nazev": "Praha 19",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 665444,
+  "ku_nazev": "Klánovice",
+  "area_ha": 589.5,
+  "pop_2025": 3903,
+  "shares": [
+   {
+    "mc_kod": 538302,
+    "mc_nazev": "Praha-Klánovice",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 730475,
+  "ku_nazev": "Kobylisy",
+  "area_ha": 323.6,
+  "pop_2025": 28209,
+  "shares": [
+   {
+    "mc_kod": 500208,
+    "mc_nazev": "Praha 8",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 668508,
+  "ku_nazev": "Koloděje",
+  "area_ha": 375.3,
+  "pop_2025": 1711,
+  "shares": [
+   {
+    "mc_kod": 538353,
+    "mc_nazev": "Praha-Koloděje",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 668591,
+  "ku_nazev": "Kolovraty",
+  "area_ha": 590.4,
+  "pop_2025": 3788,
+  "shares": [
+   {
+    "mc_kod": 538361,
+    "mc_nazev": "Praha-Kolovraty",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 728519,
+  "ku_nazev": "Komořany",
+  "area_ha": 207.6,
+  "pop_2025": 1939,
+  "shares": [
+   {
+    "mc_kod": 547107,
+    "mc_nazev": "Praha 12",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 728764,
+  "ku_nazev": "Košíře",
+  "area_ha": 322.4,
+  "pop_2025": 17758,
+  "shares": [
+   {
+    "mc_kod": 500143,
+    "mc_nazev": "Praha 5",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 672629,
+  "ku_nazev": "Královice",
+  "area_ha": 495.2,
+  "pop_2025": 468,
+  "shares": [
+   {
+    "mc_kod": 538388,
+    "mc_nazev": "Praha-Královice",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 727598,
+  "ku_nazev": "Krč",
+  "area_ha": 520.4,
+  "pop_2025": 29818,
+  "shares": [
+   {
+    "mc_kod": 500119,
+    "mc_nazev": "Praha 4",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 728314,
+  "ku_nazev": "Kunratice",
+  "area_ha": 808.3,
+  "pop_2025": 10249,
+  "shares": [
+   {
+    "mc_kod": 547042,
+    "mc_nazev": "Praha-Kunratice",
+    "share": 0.9639
+   },
+   {
+    "mc_kod": 539724,
+    "mc_nazev": "Praha-Šeberov",
+    "share": 0.0361
+   }
+  ]
+ },
+ {
+  "ku_kod": 731226,
+  "ku_nazev": "Kyje",
+  "area_ha": 569.1,
+  "pop_2025": 10415,
+  "shares": [
+   {
+    "mc_kod": 547361,
+    "mc_nazev": "Praha 14",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 676071,
+  "ku_nazev": "Křeslice",
+  "area_ha": 342.9,
+  "pop_2025": 1145,
+  "shares": [
+   {
+    "mc_kod": 538400,
+    "mc_nazev": "Praha-Křeslice",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 729248,
+  "ku_nazev": "Lahovice",
+  "area_ha": 202.4,
+  "pop_2025": 368,
+  "shares": [
+   {
+    "mc_kod": 539864,
+    "mc_nazev": "Praha-Zbraslav",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 731439,
+  "ku_nazev": "Letňany",
+  "area_ha": 561.0,
+  "pop_2025": 23703,
+  "shares": [
+   {
+    "mc_kod": 547417,
+    "mc_nazev": "Praha 18",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 728071,
+  "ku_nazev": "Lhotka",
+  "area_ha": 104.4,
+  "pop_2025": 5728,
+  "shares": [
+   {
+    "mc_kod": 500119,
+    "mc_nazev": "Praha 4",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 730891,
+  "ku_nazev": "Libeň",
+  "area_ha": 738.0,
+  "pop_2025": 40838,
+  "shares": [
+   {
+    "mc_kod": 500208,
+    "mc_nazev": "Praha 8",
+    "share": 0.7947
+   },
+   {
+    "mc_kod": 500216,
+    "mc_nazev": "Praha 9",
+    "share": 0.1838
+   },
+   {
+    "mc_kod": 500186,
+    "mc_nazev": "Praha 7",
+    "share": 0.0215
+   }
+  ]
+ },
+ {
+  "ku_kod": 729795,
+  "ku_nazev": "Liboc",
+  "area_ha": 424.9,
+  "pop_2025": 5219,
+  "shares": [
+   {
+    "mc_kod": 500178,
+    "mc_nazev": "Praha 6",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 728390,
+  "ku_nazev": "Libuš",
+  "area_ha": 157.4,
+  "pop_2025": 6131,
+  "shares": [
+   {
+    "mc_kod": 547051,
+    "mc_nazev": "Praha-Libuš",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 668605,
+  "ku_nazev": "Lipany",
+  "area_ha": 58.1,
+  "pop_2025": 284,
+  "shares": [
+   {
+    "mc_kod": 538361,
+    "mc_nazev": "Praha-Kolovraty",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 683973,
+  "ku_nazev": "Lipence",
+  "area_ha": 822.1,
+  "pop_2025": 3215,
+  "shares": [
+   {
+    "mc_kod": 539449,
+    "mc_nazev": "Praha-Lipence",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 686425,
+  "ku_nazev": "Lochkov",
+  "area_ha": 271.0,
+  "pop_2025": 838,
+  "shares": [
+   {
+    "mc_kod": 539465,
+    "mc_nazev": "Praha-Lochkov",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 729931,
+  "ku_nazev": "Lysolaje",
+  "area_ha": 247.6,
+  "pop_2025": 1714,
+  "shares": [
+   {
+    "mc_kod": 547140,
+    "mc_nazev": "Praha-Lysolaje",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 732451,
+  "ku_nazev": "Malešice",
+  "area_ha": 381.0,
+  "pop_2025": 11379,
+  "shares": [
+   {
+    "mc_kod": 500224,
+    "mc_nazev": "Praha 10",
+    "share": 0.9582
+   },
+   {
+    "mc_kod": 500216,
+    "mc_nazev": "Praha 9",
+    "share": 0.0418
+   }
+  ]
+ },
+ {
+  "ku_kod": 729183,
+  "ku_nazev": "Malá Chuchle",
+  "area_ha": 140.8,
+  "pop_2025": 374,
+  "shares": [
+   {
+    "mc_kod": 547115,
+    "mc_nazev": "Praha-Velká Chuchle",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 727091,
+  "ku_nazev": "Malá Strana",
+  "area_ha": 137.3,
+  "pop_2025": 5242,
+  "shares": [
+   {
+    "mc_kod": 500054,
+    "mc_nazev": "Praha 1",
+    "share": 0.9513
+   },
+   {
+    "mc_kod": 500143,
+    "mc_nazev": "Praha 5",
+    "share": 0.0487
+   }
+  ]
+ },
+ {
+  "ku_kod": 727750,
+  "ku_nazev": "Michle",
+  "area_ha": 550.4,
+  "pop_2025": 23212,
+  "shares": [
+   {
+    "mc_kod": 500119,
+    "mc_nazev": "Praha 4",
+    "share": 0.799
+   },
+   {
+    "mc_kod": 500224,
+    "mc_nazev": "Praha 10",
+    "share": 0.201
+   }
+  ]
+ },
+ {
+  "ku_kod": 731552,
+  "ku_nazev": "Miškovice",
+  "area_ha": 266.9,
+  "pop_2025": 1823,
+  "shares": [
+   {
+    "mc_kod": 547310,
+    "mc_nazev": "Praha-Čakovice",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 728616,
+  "ku_nazev": "Modřany",
+  "area_ha": 767.6,
+  "pop_2025": 37054,
+  "shares": [
+   {
+    "mc_kod": 547107,
+    "mc_nazev": "Praha 12",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 728951,
+  "ku_nazev": "Motol",
+  "area_ha": 319.2,
+  "pop_2025": 4004,
+  "shares": [
+   {
+    "mc_kod": 500143,
+    "mc_nazev": "Praha 5",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 729876,
+  "ku_nazev": "Nebušice",
+  "area_ha": 368.1,
+  "pop_2025": 2871,
+  "shares": [
+   {
+    "mc_kod": 547158,
+    "mc_nazev": "Praha-Nebušice",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 702323,
+  "ku_nazev": "Nedvězí u Říčan",
+  "area_ha": 380.1,
+  "pop_2025": 396,
+  "shares": [
+   {
+    "mc_kod": 538531,
+    "mc_nazev": "Praha-Nedvězí",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 727181,
+  "ku_nazev": "Nové Město",
+  "area_ha": 334.0,
+  "pop_2025": 26063,
+  "shares": [
+   {
+    "mc_kod": 500054,
+    "mc_nazev": "Praha 1",
+    "share": 0.5252
+   },
+   {
+    "mc_kod": 500089,
+    "mc_nazev": "Praha 2",
+    "share": 0.441
+   },
+   {
+    "mc_kod": 500208,
+    "mc_nazev": "Praha 8",
+    "share": 0.0339
+   }
+  ]
+ },
+ {
+  "ku_kod": 728161,
+  "ku_nazev": "Nusle",
+  "area_ha": 285.3,
+  "pop_2025": 35684,
+  "shares": [
+   {
+    "mc_kod": 500119,
+    "mc_nazev": "Praha 4",
+    "share": 0.9171
+   },
+   {
+    "mc_kod": 500089,
+    "mc_nazev": "Praha 2",
+    "share": 0.0829
+   }
+  ]
+ },
+ {
+  "ku_kod": 732613,
+  "ku_nazev": "Petrovice",
+  "area_ha": 178.4,
+  "pop_2025": 6067,
+  "shares": [
+   {
+    "mc_kod": 547395,
+    "mc_nazev": "Praha-Petrovice",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 773417,
+  "ku_nazev": "Pitkovice",
+  "area_ha": 239.3,
+  "pop_2025": 2487,
+  "shares": [
+   {
+    "mc_kod": 538931,
+    "mc_nazev": "Praha 22",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 728152,
+  "ku_nazev": "Podolí",
+  "area_ha": 238.1,
+  "pop_2025": 13858,
+  "shares": [
+   {
+    "mc_kod": 500119,
+    "mc_nazev": "Praha 4",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 731382,
+  "ku_nazev": "Prosek",
+  "area_ha": 167.6,
+  "pop_2025": 18037,
+  "shares": [
+   {
+    "mc_kod": 500216,
+    "mc_nazev": "Praha 9",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 720984,
+  "ku_nazev": "Písnice",
+  "area_ha": 365.0,
+  "pop_2025": 4674,
+  "shares": [
+   {
+    "mc_kod": 547051,
+    "mc_nazev": "Praha-Libuš",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 734373,
+  "ku_nazev": "Přední Kopanina",
+  "area_ha": 327.5,
+  "pop_2025": 683,
+  "shares": [
+   {
+    "mc_kod": 539589,
+    "mc_nazev": "Praha-Přední Kopanina",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 728641,
+  "ku_nazev": "Radlice",
+  "area_ha": 241.9,
+  "pop_2025": 2209,
+  "shares": [
+   {
+    "mc_kod": 500143,
+    "mc_nazev": "Praha 5",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 738620,
+  "ku_nazev": "Radotín",
+  "area_ha": 927.6,
+  "pop_2025": 8790,
+  "shares": [
+   {
+    "mc_kod": 539601,
+    "mc_nazev": "Praha 16",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 729710,
+  "ku_nazev": "Ruzyně",
+  "area_ha": 1503.3,
+  "pop_2025": 8256,
+  "shares": [
+   {
+    "mc_kod": 500178,
+    "mc_nazev": "Praha 6",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 746134,
+  "ku_nazev": "Satalice",
+  "area_ha": 379.9,
+  "pop_2025": 2688,
+  "shares": [
+   {
+    "mc_kod": 538736,
+    "mc_nazev": "Praha-Satalice",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 730041,
+  "ku_nazev": "Sedlec",
+  "area_ha": 145.6,
+  "pop_2025": 904,
+  "shares": [
+   {
+    "mc_kod": 547271,
+    "mc_nazev": "Praha-Suchdol",
+    "share": 0.5652
+   },
+   {
+    "mc_kod": 500178,
+    "mc_nazev": "Praha 6",
+    "share": 0.4348
+   }
+  ]
+ },
+ {
+  "ku_kod": 750590,
+  "ku_nazev": "Slivenec",
+  "area_ha": 565.0,
+  "pop_2025": 3523,
+  "shares": [
+   {
+    "mc_kod": 539678,
+    "mc_nazev": "Praha-Slivenec",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 729051,
+  "ku_nazev": "Smíchov",
+  "area_ha": 704.6,
+  "pop_2025": 39603,
+  "shares": [
+   {
+    "mc_kod": 500143,
+    "mc_nazev": "Praha 5",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 793256,
+  "ku_nazev": "Sobín",
+  "area_ha": 301.6,
+  "pop_2025": 842,
+  "shares": [
+   {
+    "mc_kod": 539899,
+    "mc_nazev": "Praha-Zličín",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 727024,
+  "ku_nazev": "Staré Město",
+  "area_ha": 128.9,
+  "pop_2025": 8227,
+  "shares": [
+   {
+    "mc_kod": 500054,
+    "mc_nazev": "Praha 1",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 755541,
+  "ku_nazev": "Stodůlky",
+  "area_ha": 961.4,
+  "pop_2025": 65619,
+  "shares": [
+   {
+    "mc_kod": 539694,
+    "mc_nazev": "Praha 13",
+    "share": 0.9314
+   },
+   {
+    "mc_kod": 539635,
+    "mc_nazev": "Praha-Řeporyje",
+    "share": 0.0686
+   }
+  ]
+ },
+ {
+  "ku_kod": 731943,
+  "ku_nazev": "Strašnice",
+  "area_ha": 618.0,
+  "pop_2025": 43368,
+  "shares": [
+   {
+    "mc_kod": 500224,
+    "mc_nazev": "Praha 10",
+    "share": 0.9794
+   },
+   {
+    "mc_kod": 500097,
+    "mc_nazev": "Praha 3",
+    "share": 0.0206
+   }
+  ]
+ },
+ {
+  "ku_kod": 729302,
+  "ku_nazev": "Střešovice",
+  "area_ha": 154.5,
+  "pop_2025": 7128,
+  "shares": [
+   {
+    "mc_kod": 500178,
+    "mc_nazev": "Praha 6",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 730866,
+  "ku_nazev": "Střížkov",
+  "area_ha": 203.1,
+  "pop_2025": 17208,
+  "shares": [
+   {
+    "mc_kod": 500208,
+    "mc_nazev": "Praha 8",
+    "share": 0.5124
+   },
+   {
+    "mc_kod": 500216,
+    "mc_nazev": "Praha 9",
+    "share": 0.4876
+   }
+  ]
+ },
+ {
+  "ku_kod": 729981,
+  "ku_nazev": "Suchdol",
+  "area_ha": 431.6,
+  "pop_2025": 6594,
+  "shares": [
+   {
+    "mc_kod": 547271,
+    "mc_nazev": "Praha-Suchdol",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 652407,
+  "ku_nazev": "Točná",
+  "area_ha": 461.3,
+  "pop_2025": 848,
+  "shares": [
+   {
+    "mc_kod": 547107,
+    "mc_nazev": "Praha 12",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 730190,
+  "ku_nazev": "Troja",
+  "area_ha": 542.8,
+  "pop_2025": 14431,
+  "shares": [
+   {
+    "mc_kod": 547328,
+    "mc_nazev": "Praha-Troja",
+    "share": 0.6214
+   },
+   {
+    "mc_kod": 500208,
+    "mc_nazev": "Praha 8",
+    "share": 0.3786
+   }
+  ]
+ },
+ {
+  "ku_kod": 770353,
+  "ku_nazev": "Třebonice",
+  "area_ha": 457.0,
+  "pop_2025": 2103,
+  "shares": [
+   {
+    "mc_kod": 539694,
+    "mc_nazev": "Praha 13",
+    "share": 0.6634
+   },
+   {
+    "mc_kod": 539899,
+    "mc_nazev": "Praha-Zličín",
+    "share": 0.2134
+   },
+   {
+    "mc_kod": 539635,
+    "mc_nazev": "Praha-Řeporyje",
+    "share": 0.1232
+   }
+  ]
+ },
+ {
+  "ku_kod": 731528,
+  "ku_nazev": "Třeboradice",
+  "area_ha": 369.2,
+  "pop_2025": 1467,
+  "shares": [
+   {
+    "mc_kod": 547310,
+    "mc_nazev": "Praha-Čakovice",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 773425,
+  "ku_nazev": "Uhříněves",
+  "area_ha": 1026.4,
+  "pop_2025": 12100,
+  "shares": [
+   {
+    "mc_kod": 538931,
+    "mc_nazev": "Praha 22",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 729353,
+  "ku_nazev": "Veleslavín",
+  "area_ha": 131.3,
+  "pop_2025": 7012,
+  "shares": [
+   {
+    "mc_kod": 500178,
+    "mc_nazev": "Praha 6",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 729213,
+  "ku_nazev": "Velká Chuchle",
+  "area_ha": 459.8,
+  "pop_2025": 2548,
+  "shares": [
+   {
+    "mc_kod": 547115,
+    "mc_nazev": "Praha-Velká Chuchle",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 727164,
+  "ku_nazev": "Vinohrady",
+  "area_ha": 378.4,
+  "pop_2025": 53049,
+  "shares": [
+   {
+    "mc_kod": 500089,
+    "mc_nazev": "Praha 2",
+    "share": 0.5577
+   },
+   {
+    "mc_kod": 500224,
+    "mc_nazev": "Praha 10",
+    "share": 0.2601
+   },
+   {
+    "mc_kod": 500097,
+    "mc_nazev": "Praha 3",
+    "share": 0.1727
+   },
+   {
+    "mc_kod": 500054,
+    "mc_nazev": "Praha 1",
+    "share": 0.0061
+   },
+   {
+    "mc_kod": 500119,
+    "mc_nazev": "Praha 4",
+    "share": 0.0033
+   }
+  ]
+ },
+ {
+  "ku_kod": 782378,
+  "ku_nazev": "Vinoř",
+  "area_ha": 600.2,
+  "pop_2025": 4625,
+  "shares": [
+   {
+    "mc_kod": 539007,
+    "mc_nazev": "Praha-Vinoř",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 729418,
+  "ku_nazev": "Vokovice",
+  "area_ha": 352.5,
+  "pop_2025": 11770,
+  "shares": [
+   {
+    "mc_kod": 500178,
+    "mc_nazev": "Praha 6",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 732257,
+  "ku_nazev": "Vršovice",
+  "area_ha": 293.2,
+  "pop_2025": 36372,
+  "shares": [
+   {
+    "mc_kod": 500224,
+    "mc_nazev": "Praha 10",
+    "share": 0.9998
+   }
+  ]
+ },
+ {
+  "ku_kod": 731285,
+  "ku_nazev": "Vysočany",
+  "area_ha": 606.8,
+  "pop_2025": 22263,
+  "shares": [
+   {
+    "mc_kod": 500216,
+    "mc_nazev": "Praha 9",
+    "share": 0.9397
+   },
+   {
+    "mc_kod": 500097,
+    "mc_nazev": "Praha 3",
+    "share": 0.0603
+   }
+  ]
+ },
+ {
+  "ku_kod": 727300,
+  "ku_nazev": "Vyšehrad",
+  "area_ha": 36.2,
+  "pop_2025": 1885,
+  "shares": [
+   {
+    "mc_kod": 500089,
+    "mc_nazev": "Praha 2",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 745278,
+  "ku_nazev": "Zadní Kopanina",
+  "area_ha": 349.7,
+  "pop_2025": 113,
+  "shares": [
+   {
+    "mc_kod": 539635,
+    "mc_nazev": "Praha-Řeporyje",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 791733,
+  "ku_nazev": "Zbraslav",
+  "area_ha": 780.3,
+  "pop_2025": 10086,
+  "shares": [
+   {
+    "mc_kod": 539864,
+    "mc_nazev": "Praha-Zbraslav",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 793264,
+  "ku_nazev": "Zličín",
+  "area_ha": 317.2,
+  "pop_2025": 7563,
+  "shares": [
+   {
+    "mc_kod": 539899,
+    "mc_nazev": "Praha-Zličín",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 732117,
+  "ku_nazev": "Záběhlice",
+  "area_ha": 567.3,
+  "pop_2025": 36483,
+  "shares": [
+   {
+    "mc_kod": 500224,
+    "mc_nazev": "Praha 10",
+    "share": 0.6406
+   },
+   {
+    "mc_kod": 500119,
+    "mc_nazev": "Praha 4",
+    "share": 0.3594
+   }
+  ]
+ },
+ {
+  "ku_kod": 773778,
+  "ku_nazev": "Újezd nad Lesy",
+  "area_ha": 1014.2,
+  "pop_2025": 11072,
+  "shares": [
+   {
+    "mc_kod": 538949,
+    "mc_nazev": "Praha 21",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 773999,
+  "ku_nazev": "Újezd u Průhonic",
+  "area_ha": 369.6,
+  "pop_2025": 3981,
+  "shares": [
+   {
+    "mc_kod": 539791,
+    "mc_nazev": "Praha-Újezd",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 731561,
+  "ku_nazev": "Čakovice",
+  "area_ha": 383.3,
+  "pop_2025": 9348,
+  "shares": [
+   {
+    "mc_kod": 547310,
+    "mc_nazev": "Praha-Čakovice",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 731676,
+  "ku_nazev": "Černý Most",
+  "area_ha": 210.1,
+  "pop_2025": 24757,
+  "shares": [
+   {
+    "mc_kod": 547361,
+    "mc_nazev": "Praha 14",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 730394,
+  "ku_nazev": "Čimice",
+  "area_ha": 257.9,
+  "pop_2025": 6877,
+  "shares": [
+   {
+    "mc_kod": 500208,
+    "mc_nazev": "Praha 8",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 730629,
+  "ku_nazev": "Ďáblice",
+  "area_ha": 738.6,
+  "pop_2025": 4301,
+  "shares": [
+   {
+    "mc_kod": 547298,
+    "mc_nazev": "Praha-Ďáblice",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 745251,
+  "ku_nazev": "Řeporyje",
+  "area_ha": 565.5,
+  "pop_2025": 4782,
+  "shares": [
+   {
+    "mc_kod": 539635,
+    "mc_nazev": "Praha-Řeporyje",
+    "share": 0.9135
+   },
+   {
+    "mc_kod": 539694,
+    "mc_nazev": "Praha 13",
+    "share": 0.0865
+   }
+  ]
+ },
+ {
+  "ku_kod": 729701,
+  "ku_nazev": "Řepy",
+  "area_ha": 325.1,
+  "pop_2025": 23973,
+  "shares": [
+   {
+    "mc_kod": 547174,
+    "mc_nazev": "Praha 17",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 762130,
+  "ku_nazev": "Šeberov",
+  "area_ha": 499.1,
+  "pop_2025": 3367,
+  "shares": [
+   {
+    "mc_kod": 539724,
+    "mc_nazev": "Praha-Šeberov",
+    "share": 0.9418
+   },
+   {
+    "mc_kod": 547042,
+    "mc_nazev": "Praha-Kunratice",
+    "share": 0.0582
+   }
+  ]
+ },
+ {
+  "ku_kod": 732516,
+  "ku_nazev": "Štěrboholy",
+  "area_ha": 296.7,
+  "pop_2025": 2773,
+  "shares": [
+   {
+    "mc_kod": 547409,
+    "mc_nazev": "Praha-Štěrboholy",
+    "share": 1.0
+   }
+  ]
+ },
+ {
+  "ku_kod": 727415,
+  "ku_nazev": "Žižkov",
+  "area_ha": 543.9,
+  "pop_2025": 66025,
+  "shares": [
+   {
+    "mc_kod": 500097,
+    "mc_nazev": "Praha 3",
+    "share": 0.9804
+   },
+   {
+    "mc_kod": 500208,
+    "mc_nazev": "Praha 8",
+    "share": 0.0174
+   },
+   {
+    "mc_kod": 500224,
+    "mc_nazev": "Praha 10",
+    "share": 0.0022
+   }
+  ]
+ }
+]

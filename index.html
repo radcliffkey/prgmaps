@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Poskládejte si vlastní městské části Prahy z katastrálních území a sledujte počty obyvatel." />
+    <meta name="theme-color" content="#f5f6f4" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='3' fill='%2367a1eb'/%3E%3Crect x='17' y='2' width='13' height='13' rx='3' fill='%23d9884d'/%3E%3Crect x='2' y='17' width='13' height='13' rx='3' fill='%2369b36c'/%3E%3Crect x='17' y='17' width='13' height='13' rx='3' fill='%23ca81c3'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
+    <link rel="preload" href="./data/ku.topo.json" as="fetch" crossorigin />
+    <link rel="preload" href="./data/meta.json" as="fetch" crossorigin />
+    <link rel="preload" href="./data/mc.geojson" as="fetch" crossorigin />
+    <title>Praha po svém – městské části z katastrálních území</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
