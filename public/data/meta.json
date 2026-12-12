@@ -1,0 +1,24 @@
+{
+  "popTotal": 1407084,
+  "popYear": 2025,
+  "popPreliminary": true,
+  "kuCount": 112,
+  "mcCount": 57,
+  "sources": [
+    {
+      "name": "Počty obyvatel: ČSÚ (předběžné k 31. 12. 2025)",
+      "url": "https://csu.gov.cz/pha/casove-rady-lide",
+      "licence": "Zdroj: Český statistický úřad"
+    },
+    {
+      "name": "Hranice k.ú.: IPR Praha / ČÚZK (RÚIAN)",
+      "url": "https://www.cuzk.gov.cz/ruian/",
+      "licence": "© ČÚZK"
+    },
+    {
+      "name": "Městské části: IPR Praha, CC BY 4.0",
+      "url": "https://geoportalpraha.cz",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}
