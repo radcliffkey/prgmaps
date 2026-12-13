@@ -23,13 +23,33 @@ export type Shortcut =
   | { kind: 'togglePref'; pref: 'kuLabels' | 'mcOverlay' }
   | { kind: 'help' };
 
+/** The parts of a focused element that decide its {@link ShortcutTarget}. */
+export interface ElementTraits {
+  /** Upper-case tag name. */
+  tag: string;
+  /** An input's type, else null. */
+  type: string | null;
+  role: string | null;
+  editable: boolean;
+}
+
+export function kindOfElement({ tag, type, role, editable }: ElementTraits): ShortcutTarget {
+  // A checkbox (the layer toggles) takes no typing: shortcuts keep working after a click on one.
+  if (tag === 'INPUT' && type === 'checkbox') return 'button';
+  if (editable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return 'typing';
+  if (tag === 'CANVAS') return 'canvas';
+  if (tag === 'BUTTON' && (role === null || role === 'button')) return 'button';
+  return 'other';
+}
+
 export function targetKind(target: EventTarget | null): ShortcutTarget {
   if (!(target instanceof HTMLElement) || target === document.body || target === document.documentElement) return 'body';
-  if (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return 'typing';
-  if (target instanceof HTMLCanvasElement) return 'canvas';
-  const role = target.getAttribute('role');
-  if (target.tagName === 'BUTTON' && (role === null || role === 'button')) return 'button';
-  return 'other';
+  return kindOfElement({
+    tag: target.tagName,
+    type: target instanceof HTMLInputElement ? target.type : null,
+    role: target.getAttribute('role'),
+    editable: target.isContentEditable,
+  });
 }
 
 /**

@@ -64,7 +64,8 @@ district of every k.ú. against an independent raster computation
 | k.ú. boundaries | [IPR Praha, Geoportal Praha](https://gs-pub.praha.eu/arcgis/rest/services/map/zakladni_mapa/MapServer/3) (copy of RÚIAN); fallback [ČÚZK RÚIAN service](https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/Prohlizeci_sluzba_nad_daty_RUIAN/MapServer/7) | © ČÚZK (RÚIAN) |
 | Population per k.ú. | [ČSÚ: Obyvatelstvo a rozloha katastrálních území Prahy 2000–2025](https://csu.gov.cz/pha/casove-rady-lide) — the latest year, 31 Dec 2025, is **preliminary** | Zdroj: Český statistický úřad |
 | Today's districts | [IPR Praha open data, MAP_CUR_MAP_MESTSKECASTI_P](https://mp.iprpraha.cz/arcgis/rest/services/Hosted/MAP_CUR_MAP_MESTSKECASTI_P/FeatureServer/0); fallback ČÚZK RÚIAN layer 8 | CC BY 4.0, IPR Praha |
-| Basemap | [OpenFreeMap](https://openfreemap.org) "positron" style | © OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors |
+| Water and the optional basemap | [OpenFreeMap](https://openfreemap.org) "positron" style, restyled as a faint underlay; its water polygons are always drawn (the Vltava), the rest only with "Podkladová mapa" on | © OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors |
+| Fonts | IBM Plex Sans Condensed and IBM Plex Mono, self-hosted from the `@fontsource` packages (latin and latin-ext subsets) | SIL Open Font License 1.1 |
 
 The "today's districts" preset is an approximation: 19 k.ú. are split between
 several districts and each is assigned to the one covering most of its *area*
@@ -88,11 +89,15 @@ tests/              vitest unit tests
 - **State**: a plain reducer over `{plan: {districts, assign}, activeId}` with
   snapshot undo history (200 steps). Only plan changes are undo steps; a Shift+drag
   stroke is one step. Components subscribe to a tiny store.
-- **Map**: MapLibre GL JS 6 with feature-state colouring of one GeoJSON source.
-  District borders, the Prague outline and the active-district outline are
-  derived from the TopoJSON topology (`mesh` / `merge`), so they always follow
-  shared k.ú. borders exactly. District labels are a symbol layer (with
-  generated "pill" images) so MapLibre's collision detection keeps them from
+- **Map**: MapLibre GL JS 6, drawn as a drafting sheet. Every district has a hatch
+  pattern over a light tint, both derived from its colour (`src/state/hatch.ts`;
+  the legend draws the same patterns). Tint and hatch are driven by feature-state
+  on one GeoJSON source, with one pattern layer per hatch, so edits never reload
+  the source; the active district's red hatch and outline come from a second,
+  one-feature source. District borders, the Prague outline and the active-district
+  outline are derived from the TopoJSON topology (`mesh` / `merge`), so they always
+  follow shared k.ú. borders exactly. District labels are a symbol layer (with
+  generated number-badge images) so MapLibre's collision detection keeps them from
   overlapping each other and the k.ú. labels.
 - **Share link**: `#p=1.<base64url(deflate-raw(JSON))>` with
   `{d: [[name, paletteIndex | "#hex"], …], a: [districtNo per k.ú. in code order]}`.

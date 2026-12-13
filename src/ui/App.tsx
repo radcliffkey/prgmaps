@@ -23,9 +23,10 @@ import type { Store } from '../state/store';
 import type { AppState, DistrictId, Plan } from '../state/types';
 import { Attribution } from './Attribution';
 import { AppContext, type AppContextValue, type Commands } from './context';
+import { Header } from './Header';
 import { HelpDialog } from './HelpDialog';
 import { useHistory, useMedia } from './hooks';
-import { mapPadding, MOBILE_QUERY, TOUCH_QUERY } from './layout';
+import { MAP_COVER_SELECTOR, mapFrame, MOBILE_QUERY, sameFrame, TOUCH_QUERY, type MapFrame } from './layout';
 import { MapToggles } from './MapToggles';
 import { Panel } from './Panel';
 import { Readout } from './Readout';
@@ -208,21 +209,28 @@ export function App({ store, data, storage, basemap }: Props): JSX.Element {
     map?.applyPrefs(prefs);
   }, [map, prefs]);
 
-  // Map padding follows the rendered panel / sheet and the toggle row.
+  // Map padding follows whatever covers the map: the bottom sheet on phones, the controls and
+  // boxes in its corners. Re-collected when the layout switches, since the toggles change shape.
   useEffect(() => {
     const wrap = mapWrapRef.current;
     const panel = panelRef.current;
     if (!map || !wrap || !panel) return;
+    const covers = (): Element[] => [panel, ...wrap.querySelectorAll(MAP_COVER_SELECTOR)];
+    let last: MapFrame | null = null;
     // ResizeObserver already reports at most once per frame, also while the sheet animates.
+    // Setting the padding re-fits the city while the view is still the fitted one, so a new
+    // size of the map area must pass even when the padding stays the same.
     const update = (): void => {
-      const toggles = wrap.querySelector('.map-toggles');
-      map.setPadding(mapPadding(wrap.getBoundingClientRect(), panel.getBoundingClientRect(), toggles?.getBoundingClientRect()));
+      const next = mapFrame(wrap.getBoundingClientRect(), covers().map((el) => el.getBoundingClientRect()));
+      if (last && sameFrame(last, next)) return;
+      last = next;
+      map.setPadding(next.padding);
     };
     const observer = new ResizeObserver(update);
     observer.observe(wrap);
-    observer.observe(panel);
+    for (const el of covers()) observer.observe(el);
     return () => observer.disconnect();
-  }, [map]);
+  }, [map, mobile]);
 
   // Leave the rename mode when its district disappears (undo, delete).
   useEffect(() => {
@@ -357,27 +365,31 @@ export function App({ store, data, storage, basemap }: Props): JSX.Element {
   return (
     <AppContext.Provider value={ctx}>
       <div class={`app${sheetCollapsed ? ' sheet-collapsed' : ''}`}>
-        <main class="map-wrap" ref={mapWrapRef}>
-          <div class="map" ref={mapRef} aria-label={S.mapLabel} />
-          {mapStatus !== 'ready' && (
-            <div class={`map-status${mapStatus === 'failed' ? ' is-error' : ''}`} role={mapStatus === 'failed' ? 'alert' : 'status'}>
-              {mapStatus === 'failed' ? S.mapFailed : S.loading}
-            </div>
-          )}
-          <MapToggles mobile={mobile} />
-          <Tooltip hover={hover} />
-          <Readout centerKu={centerKu} />
-          <Attribution key={String(mobile)} collapsible={mobile} />
-        </main>
-        <Panel
-          panelRef={panelRef}
-          history={hist}
-          mcNote={mcNote !== null && mcNote.plan === hist.present.plan ? mcNote.count : null}
-          onDismissMcNote={() => setMcNote(null)}
-          collapsed={sheetCollapsed}
-          onToggleCollapsed={() => setCollapsed((c) => !c)}
-        />
-        <Toasts items={toasts} onDismiss={dismissToast} />
+        <div class="sheet">
+          <Header history={hist} />
+          <main class="map-wrap" ref={mapWrapRef}>
+            <div class="map" ref={mapRef} aria-label={S.mapLabel} />
+            {mapStatus !== 'ready' && (
+              <div class={`map-status${mapStatus === 'failed' ? ' is-error' : ''}`} role={mapStatus === 'failed' ? 'alert' : 'status'}>
+                <p>{mapStatus === 'failed' ? S.mapFailed : S.loading}</p>
+              </div>
+            )}
+            <MapToggles mobile={mobile} />
+            <Tooltip hover={hover} />
+            <Readout centerKu={centerKu} />
+            <Attribution key={String(mobile)} collapsible={mobile} />
+            <Toasts items={toasts} onDismiss={dismissToast} />
+          </main>
+          <Panel
+            panelRef={panelRef}
+            history={hist}
+            mcNote={mcNote !== null && mcNote.plan === hist.present.plan ? mcNote.count : null}
+            onDismissMcNote={() => setMcNote(null)}
+            mobile={mobile}
+            collapsed={sheetCollapsed}
+            onToggleCollapsed={() => setCollapsed((c) => !c)}
+          />
+        </div>
         <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={onFile} />
         {helpOpen && <HelpDialog onClose={() => setHelpOpen(false)} />}
         {shareUrl && <ShareDialog url={shareUrl} onClose={() => setShareUrl(null)} />}

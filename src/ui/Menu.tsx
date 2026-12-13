@@ -24,7 +24,7 @@ export function Menu(): JSX.Element {
     <div class="menu-wrap" ref={ref}>
       <button
         type="button"
-        class="icon-btn"
+        class="cell cell-icon"
         aria-label={S.more}
         title={S.more}
         aria-haspopup="menu"

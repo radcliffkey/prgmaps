@@ -7,6 +7,7 @@ import {
   loadPlan,
   loadPrefs,
   PLAN_KEY,
+  PREFS_KEY,
   safeStorage,
   savePlan,
   savePrefs,
@@ -172,7 +173,19 @@ describe('persistence', () => {
 
   it('falls back to default prefs for unknown values', () => {
     const storage = memory();
-    storage.setItem('prgmaps.ui.v1', JSON.stringify({ kuLabels: false, basemap: 'yes' }));
+    storage.setItem(PREFS_KEY, JSON.stringify({ kuLabels: false, basemap: 'yes' }));
     expect(loadPrefs(storage)).toEqual({ ...DEFAULT_PREFS, kuLabels: false });
+  });
+
+  it('starts from the defaults once, ignoring and dropping prefs saved before the sheet design', () => {
+    const storage = memory();
+    savePlan(storage, { plan, activeId: 'd1' }, 2025);
+    storage.setItem('prgmaps.ui.v1', JSON.stringify({ ...DEFAULT_PREFS, basemap: true, kuLabels: false }));
+    const prefs = loadPrefs(storage);
+    expect(prefs).toEqual(DEFAULT_PREFS);
+    expect(savePrefs(storage, prefs)).toBe(true);
+    expect(storage.data.has('prgmaps.ui.v1')).toBe(false);
+    expect(loadPrefs(storage)).toEqual(DEFAULT_PREFS);
+    expect(loadPlan(storage, MINI)).toEqual({ plan, activeId: 'd1' });
   });
 });

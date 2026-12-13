@@ -84,3 +84,8 @@ export function orderedDistricts(plan: Plan, stats: PlanStats, byPop: boolean): 
   if (byPop) districts.sort((a, b) => (stats.byDistrict.get(b.id)?.pop ?? 0) - (stats.byDistrict.get(a.id)?.pop ?? 0));
   return districts;
 }
+
+/** The number a district is shown under: its 1-based position in creation order, 0 when unknown. */
+export function districtNumber(plan: Plan, id: DistrictId): number {
+  return plan.districts.findIndex((d) => d.id === id) + 1;
+}

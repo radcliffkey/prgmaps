@@ -1,80 +1,78 @@
 import { merge } from 'topojson-client';
-import type { Map as MapLibreMap, StyleImageMetadata } from 'maplibre-gl';
+import type { Map as MapLibreMap } from 'maplibre-gl';
 import type { Feature, FeatureCollection, MultiPolygon, Point } from 'geojson';
 import type { Dataset } from '../data/dataset';
 import { labelPoint, type LngLat } from '../geo/geometry';
-import type { PlanStats } from '../state/selectors';
+import { districtNumber, type PlanStats } from '../state/selectors';
 import type { AppState, KuCode } from '../state/types';
 import { formatPeopleShort } from '../ui/format';
-import { ACTIVE_PILL_COLOR } from './layers';
+import { BADGE_FONT_FAMILY } from './fonts';
+import { INK } from './ink';
 
 const PIXEL_RATIO = 2;
-const RADIUS = 9;
-const SHADOW = 4;
-const SIZE = 2 * (RADIUS + SHADOW) + 8;
-/** With more districts than this, labels are plain names without a pill (except the active one). */
+/** Badge circle radius and stroke, in CSS px; the image keeps a 1 px margin around them. */
+const RADIUS = 10;
+const STROKE = 1.4;
+const SIZE = 2 * RADIUS + 4;
+/** With more districts than this, labels are bare number badges (the legend has the names), except the active one. */
 const COMPACT_ABOVE = 20;
-const PILL_PREFIX = 'pill-';
+const BADGE_PREFIX = 'badge-';
 
-/**
- * Stretchable rounded "pill" behind a district label: white fill, border in the
- * district colour (dark for the active district) and a soft shadow.
- */
-function pillImage(color: string, active: boolean): { image: ImageData; options: Partial<StyleImageMetadata> } {
+/** Numbered circle of a district label: paper with an ink ring, or red with a paper number for the active district. */
+function badgeImage(n: number, active: boolean): ImageData {
   const px = SIZE * PIXEL_RATIO;
   const canvas = document.createElement('canvas');
   canvas.width = px;
   canvas.height = px;
   const ctx = canvas.getContext('2d')!;
   ctx.scale(PIXEL_RATIO, PIXEL_RATIO);
-  const x = SHADOW;
-  const y = SHADOW - 1;
-  const w = SIZE - 2 * SHADOW;
-  const h = SIZE - 2 * SHADOW;
-  ctx.shadowColor = 'rgba(17, 24, 39, 0.22)';
-  ctx.shadowBlur = SHADOW;
-  ctx.shadowOffsetY = 1;
+  const c = SIZE / 2;
   ctx.beginPath();
-  ctx.roundRect(x, y, w, h, RADIUS);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+  ctx.arc(c, c, RADIUS, 0, 2 * Math.PI);
+  ctx.fillStyle = active ? INK.red : INK.paper;
   ctx.fill();
-  ctx.shadowColor = 'transparent';
-  const border = active ? 2.6 : 2;
-  ctx.lineWidth = border;
-  ctx.strokeStyle = active ? ACTIVE_PILL_COLOR : color;
-  ctx.beginPath();
-  ctx.roundRect(x + border / 2, y + border / 2, w - border, h - border, RADIUS - border / 2);
+  ctx.lineWidth = STROKE;
+  ctx.strokeStyle = active ? INK.red : INK.ink;
   ctx.stroke();
-  const inner = (SHADOW + RADIUS) * PIXEL_RATIO;
-  return {
-    image: ctx.getImageData(0, 0, px, px),
-    options: {
-      pixelRatio: PIXEL_RATIO,
-      stretchX: [[inner, px - inner]],
-      stretchY: [[inner, px - inner]],
-      content: [inner - 4, inner - 4, px - inner + 4, px - inner + 4],
-    },
-  };
+  const text = String(n);
+  const fontSize = text.length > 2 ? 9 : 12;
+  ctx.font = `600 ${fontSize}px ${BADGE_FONT_FAMILY}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = active ? INK.paper : INK.ink;
+  ctx.fillText(text, c, c + fontSize * 0.36);
+  return ctx.getImageData(0, 0, px, px);
 }
 
-/** Image id of a pill; the active one does not depend on the colour. */
-const pillId = (color: string, active: boolean): string => (active ? `${PILL_PREFIX}active` : `${PILL_PREFIX}${color.slice(1).toLowerCase()}`);
+/** Image id of a badge: by number, and whether it is the active district's. */
+const badgeId = (n: number, active: boolean): string => `${BADGE_PREFIX}${n}${active ? '-a' : ''}`;
 
-export type PillImages = Map<string, { color: string; active: boolean }>;
+export type BadgeImages = Map<string, { n: number; active: boolean }>;
 
-/** Adds the missing pill images; call before the labels that use them are set. */
-export function addPillImages(map: MapLibreMap, wanted: PillImages): void {
-  for (const [id, { color, active }] of wanted) {
-    if (map.hasImage(id)) continue;
-    const { image, options } = pillImage(color, active);
-    map.addImage(id, image, options);
+/** Adds the missing badge images; call before the labels that use them are set. */
+export function addBadgeImages(map: MapLibreMap, wanted: BadgeImages): void {
+  for (const [id, { n, active }] of wanted) {
+    if (!map.hasImage(id)) map.addImage(id, badgeImage(n, active), { pixelRatio: PIXEL_RATIO });
   }
 }
 
-/** Removes the pill images not in `wanted`; call after the labels no longer use them. */
-export function removeOtherPillImages(map: MapLibreMap, wanted: PillImages): void {
+const BADGE_ID = new RegExp(`^${BADGE_PREFIX}(\\d+)(-a)?$`);
+
+/**
+ * Draws every badge image in the style again, for when their font has arrived after they were
+ * first drawn: also those no longer shown, which come back as they are when their number does.
+ */
+export function redrawBadgeImages(map: MapLibreMap): void {
   for (const id of map.listImages()) {
-    if (id.startsWith(PILL_PREFIX) && !wanted.has(id)) map.removeImage(id);
+    const m = BADGE_ID.exec(id);
+    if (m) map.updateImage(id, badgeImage(Number(m[1]), m[2] !== undefined));
+  }
+}
+
+/** Removes the badge images not in `wanted`; call after the labels no longer use them. */
+export function removeOtherBadgeImages(map: MapLibreMap, wanted: BadgeImages): void {
+  for (const id of map.listImages()) {
+    if (id.startsWith(BADGE_PREFIX) && !wanted.has(id)) map.removeImage(id);
   }
 }
 
@@ -119,7 +117,7 @@ export class DistrictShapes {
 }
 
 /**
- * Label features for the non-empty districts, and the pill images they use. A district made of
+ * Label features for the non-empty districts, and the badge images they use. A district made of
  * a single k.ú. of the same name gets no label: the k.ú. label already says it.
  */
 export function districtLabels(
@@ -127,21 +125,30 @@ export function districtLabels(
   shapes: DistrictShapes,
   state: AppState,
   stats: PlanStats,
-): { labels: FeatureCollection<Point>; images: PillImages } {
+): { labels: FeatureCollection<Point>; images: BadgeImages } {
   const features: Feature<Point>[] = [];
-  const images: PillImages = new Map();
+  const images: BadgeImages = new Map();
   const compact = stats.nonEmptyCount > COMPACT_ABOVE;
   for (const d of state.plan.districts) {
     const s = stats.byDistrict.get(d.id);
     if (!s || s.kuCount === 0) continue;
     if (s.kuCount === 1 && data.kus[data.index.get(s.codes[0]!)!]!.nazev === d.name) continue;
     const active = d.id === state.activeId;
-    const icon = pillId(d.color, active);
-    if (!compact || active) images.set(icon, { color: d.color, active });
+    const n = districtNumber(state.plan, d.id);
+    const icon = badgeId(n, active);
+    images.set(icon, { n, active });
     features.push({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: shapes.labelPoint(s.codes) },
-      properties: { name: d.name, popText: formatPeopleShort(s.pop), pop: s.pop, color: d.color, icon, compact, active },
+      properties: {
+        // Upper-cased here rather than with text-transform, which would also shout the population line.
+        name: d.name.toLocaleUpperCase('cs'),
+        popText: formatPeopleShort(s.pop),
+        pop: s.pop,
+        icon,
+        compact,
+        active,
+      },
     });
   }
   return { labels: { type: 'FeatureCollection', features }, images };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shortcutFor, type KeyInput } from '../src/ui/shortcuts';
+import { kindOfElement, shortcutFor, type ElementTraits, type KeyInput } from '../src/ui/shortcuts';
 
 const key = (k: string, extra: Partial<KeyInput> = {}): KeyInput => ({
   key: k,
@@ -59,5 +59,27 @@ describe('shortcutFor', () => {
     expect(shortcutFor(key('?', { shift: true }), null, ORDER)).toEqual({ kind: 'help' });
     expect(shortcutFor(key('n', { alt: true }), null, ORDER)).toBeNull();
     expect(shortcutFor(key('x'), null, ORDER)).toBeNull();
+  });
+});
+
+describe('kindOfElement', () => {
+  const el = (tag: string, extra: Partial<ElementTraits> = {}): ElementTraits => ({ tag, type: null, role: null, editable: false, ...extra });
+
+  it('treats a checkbox like a button, so shortcuts keep working after a click on a layer toggle', () => {
+    expect(kindOfElement(el('INPUT', { type: 'checkbox' }))).toBe('button');
+  });
+
+  it('treats text fields and editable elements as typing', () => {
+    expect(kindOfElement(el('INPUT', { type: 'text' }))).toBe('typing');
+    expect(kindOfElement(el('INPUT', { type: 'color' }))).toBe('typing');
+    expect(kindOfElement(el('TEXTAREA'))).toBe('typing');
+    expect(kindOfElement(el('DIV', { editable: true }))).toBe('typing');
+  });
+
+  it('tells the map canvas, plain buttons and other buttons apart', () => {
+    expect(kindOfElement(el('CANVAS'))).toBe('canvas');
+    expect(kindOfElement(el('BUTTON'))).toBe('button');
+    expect(kindOfElement(el('BUTTON', { role: 'menuitem' }))).toBe('other');
+    expect(kindOfElement(el('A'))).toBe('other');
   });
 });

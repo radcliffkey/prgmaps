@@ -30,8 +30,14 @@ export function createHoverHighlight(map: MapLibreMap): HoverHighlight {
   };
 }
 
+/** Inputs that take no typing, such as the layer checkboxes: Shift still means painting with one focused. */
+const NON_TEXT_INPUTS: ReadonlySet<string> = new Set(['checkbox', 'radio', 'button', 'submit', 'reset', 'range', 'color', 'file', 'image']);
+
+/** Same rule as `targetKind` in ui/shortcuts.ts, which also lets a focused checkbox through. */
 const isTyping = (target: EventTarget | null): boolean =>
-  target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+  target instanceof HTMLElement &&
+  !(target instanceof HTMLInputElement && NON_TEXT_INPUTS.has(target.type)) &&
+  (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 
 /**
  * Mouse and touch handling. Mouse: hover tooltip, click to toggle, right-click / Alt+click to

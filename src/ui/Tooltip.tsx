@@ -2,11 +2,13 @@ import type { JSX } from 'preact';
 import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { HoverInfo } from '../map/interaction';
 import type { Observable } from '../state/observable';
+import { districtNumber } from '../state/selectors';
 import { useApp } from './context';
-import { formatPeople, formatPercent0 } from './format';
+import { formatPeopleShort, formatPercent0 } from './format';
 import { useHistory, useObservable } from './hooks';
 import { CloseIcon } from './icons';
 import { S } from './strings';
+import { Swatch } from './swatch';
 
 const OFFSET = 16;
 const EDGE = 8;
@@ -29,7 +31,14 @@ function TooltipBody({ info, onClose }: { info: HoverInfo; onClose(): void }): J
   useLayoutEffect(() => {
     const el = ref.current;
     const parent = el?.parentElement;
-    if (!el || !parent || info.card) return;
+    if (!el || !parent) return;
+    if (info.card) {
+      // A tap shows the hover tooltip first (the browser's compatibility mousemove), and the
+      // card reuses its element: the position it was given would beat the dock.
+      el.style.removeProperty('left');
+      el.style.removeProperty('top');
+      return;
+    }
     const { width, height } = el.getBoundingClientRect();
     const bounds = parent.getBoundingClientRect();
     let left = info.x + OFFSET;
@@ -56,18 +65,22 @@ function TooltipBody({ info, onClose }: { info: HoverInfo; onClose(): void }): J
       aria-label={info.card ? ku.nazev : undefined}
       aria-hidden={info.card ? undefined : true}
     >
-      {info.card && (
-        <button type="button" class="icon-btn small tooltip-close" aria-label={S.close} onClick={onClose}>
-          <CloseIcon size={14} />
-        </button>
-      )}
-      <div class="tooltip-name">{ku.nazev}</div>
-      <div class="tooltip-pop">{formatPeople(ku.pop)}</div>
+      <div class="tooltip-head">
+        <span class="tooltip-name">{ku.nazev}</span>
+        <span class="tooltip-code">{S.kuCode(ku.kod)}</span>
+        {info.card && (
+          <button type="button" class="icon-btn tooltip-close" aria-label={S.close} onClick={onClose}>
+            <CloseIcon />
+          </button>
+        )}
+      </div>
+      <div class="tooltip-pop">{formatPeopleShort(ku.pop)}</div>
       <div class="tooltip-district">
         {owner ? (
           <>
-            <span class="dot" style={{ background: owner.color }} />
-            {owner.name}
+            <span class="district-no">{districtNumber(plan, owner.id)}</span>
+            <Swatch color={owner.color} active={owner.id === activeId} />
+            <span class="tooltip-owner">{owner.name}</span>
           </>
         ) : (
           <span class="muted">{S.tooltipUnassigned}</span>

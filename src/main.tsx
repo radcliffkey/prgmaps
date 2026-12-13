@@ -6,6 +6,7 @@ import { createStore } from './state/store';
 import { EMPTY_PLAN } from './state/types';
 import { App } from './ui/App';
 import { S } from './ui/strings';
+import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/app.css';
 

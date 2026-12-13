@@ -1,8 +1,10 @@
 import type { JSX } from 'preact';
 import type { Observable } from '../state/observable';
+import { districtNumber } from '../state/selectors';
 import { useApp } from './context';
 import { useHistory, useObservable } from './hooks';
 import { S } from './strings';
+import { Swatch } from './swatch';
 
 function ReadoutBody({ index }: { index: number }): JSX.Element | null {
   const { store, data } = useApp();
@@ -11,11 +13,14 @@ function ReadoutBody({ index }: { index: number }): JSX.Element | null {
   if (!ku) return null;
   const owner = plan.districts.find((d) => d.id === plan.assign[ku.kod]);
   return (
-    <div class="readout" aria-label={S.readoutLabel}>
-      <strong>{ku.nazev}</strong>
+    // Not a live region: it changes with every pan, which would drown a screen reader.
+    <div class="readout" role="note" aria-label={S.readoutLabel}>
+      <span class="readout-code">{S.kuCode(ku.kod)}</span>
+      <strong class="readout-name">{ku.nazev}</strong>
       {owner && (
         <span class="readout-district">
-          <span class="dot" style={{ background: owner.color }} />
+          <span class="district-no">{districtNumber(plan, owner.id)}</span>
+          <Swatch color={owner.color} />
           {owner.name}
         </span>
       )}

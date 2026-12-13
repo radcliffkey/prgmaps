@@ -20,6 +20,30 @@ export const MIN_NEIGHBOR_DISTANCE = 0.12;
 
 export const isHexColor = (value: string): boolean => /^#[0-9a-f]{6}$/i.test(value);
 
+/** The 0–255 channels of a #rrggbb colour. */
+export const rgbOf = (hex: string): [number, number, number] => [
+  parseInt(hex.slice(1, 3), 16),
+  parseInt(hex.slice(3, 5), 16),
+  parseInt(hex.slice(5, 7), 16),
+];
+
+/** `#rrggbb` that is `t` of the way from `from` to `to` (0 = from, 1 = to). */
+export function mixHex(from: string, to: string, t: number): string {
+  const b = rgbOf(to);
+  return (
+    '#' +
+    rgbOf(from)
+      .map((c, i) => Math.round(c + (b[i]! - c) * t).toString(16).padStart(2, '0'))
+      .join('')
+  );
+}
+
+/** WCAG relative luminance of a #rrggbb colour. */
+export function luminance(hex: string): number {
+  const [r, g, b] = rgbOf(hex).map(toLinear) as [number, number, number];
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
 /** District id → colour. */
 export const colorOf = (plan: Plan): Map<DistrictId, string> => new Map(plan.districts.map((d) => [d.id, d.color]));
 
@@ -36,9 +60,7 @@ function oklab(hex: string): Lab {
   const key = hex.toLowerCase();
   const hit = labCache.get(key);
   if (hit) return hit;
-  const r = toLinear(parseInt(key.slice(1, 3), 16));
-  const g = toLinear(parseInt(key.slice(3, 5), 16));
-  const b = toLinear(parseInt(key.slice(5, 7), 16));
+  const [r, g, b] = rgbOf(key).map(toLinear) as [number, number, number];
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
   const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
   const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
