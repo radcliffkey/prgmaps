@@ -35,7 +35,6 @@ function Toast({ item, onDismiss }: { item: ToastItem; onDismiss(id: number): vo
   return (
     <div
       class={`toast toast-${item.kind}`}
-      role={item.kind === 'error' ? 'alert' : 'status'}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusIn={() => setPaused(true)}
@@ -54,13 +53,14 @@ function Toast({ item, onDismiss }: { item: ToastItem; onDismiss(id: number): vo
           {action.label}
         </button>
       )}
-      <button type="button" class="icon-btn small toast-close" aria-label={S.close} onClick={() => onDismiss(item.id)}>
-        <CloseIcon size={14} />
+      <button type="button" class="icon-btn toast-close" aria-label={S.close} onClick={() => onDismiss(item.id)}>
+        <CloseIcon />
       </button>
     </div>
   );
 }
 
+/** The toasts' container is the one live region that announces them, errors included. */
 export function Toasts({ items, onDismiss }: { items: ToastItem[]; onDismiss(id: number): void }): JSX.Element {
   return (
     <div class="toasts" aria-live="polite" aria-atomic="false">

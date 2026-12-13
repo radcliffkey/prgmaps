@@ -1,32 +1,60 @@
+/*
+ * "Katastrální výkres": a cadastral drafting sheet. Warm paper, black ink hairlines,
+ * red ink for the active district, blue ink for today's districts. The core colours are
+ * repeated in src/styles/sheet.ts for MapLibre paint (which cannot read CSS variables);
+ * change both together.
+ */
 :root {
-  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Noto Sans', Ubuntu,
-    'Helvetica Neue', Arial, sans-serif;
-  --ink: #111827;
-  --ink-2: #374151;
-  --muted: #6b7280;
-  --faint: #9ca3af;
-  --line: #e5e7eb;
-  --line-2: #f0f1f3;
-  --surface: #ffffff;
-  --surface-2: #f7f8fa;
-  --canvas: #eef0ec;
-  --accent: #2563eb;
-  --accent-ink: #1d4ed8;
-  --accent-soft: #eff4ff;
-  --warn: #b45309;
-  --warn-soft: #fff7e6;
-  --danger: #dc2626;
-  --mc: #7c3aed;
+  --paper: #f6f3ea;
+  --red: #bf2f1b;
+  --blue: #1c4fa0;
 
-  --radius-sm: 6px;
-  --radius: 8px;
-  --radius-lg: 14px;
-  --shadow-sm: 0 1px 2px rgb(17 24 39 / 0.08);
-  --shadow: 0 1px 3px rgb(17 24 39 / 0.08), 0 4px 14px rgb(17 24 39 / 0.08);
-  --shadow-lg: 0 2px 6px rgb(17 24 39 / 0.08), 0 16px 40px rgb(17 24 39 / 0.14);
-  --focus: 0 0 0 3px rgb(37 99 235 / 0.35);
+  --font: 'IBM Plex Sans Condensed', 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', 'Courier New', monospace;
+  --ink: #18181a;
+  --ink-2: #2e2d2a;
+  --muted: #55534d;
+  --line-2: #c9c4b6;
+  --surface-2: #ede8db;
+  --canvas: #dedad0;
+  --accent-ink: #962312;
 
-  --panel-w: 380px;
+  --shadow-sm: 1px 1px 0 var(--ink);
+  --shadow: 2px 2px 0 var(--ink);
+  --shadow-lg: 3px 3px 0 var(--ink);
+
   --gap: 16px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Callouts (tooltip, toasts) stand off the paper in white, like stickers on the drawing. */
+  --white: #fff;
+  /* Disabled tools: deliberately below text contrast, as disabled controls may be. */
+  --disabled: #8f8b82;
+  /* The pale red wash under the active legend row. */
+  --red-wash: color-mix(in srgb, var(--red) 7%, transparent);
+  /* Hard offset shadow of an error callout, in red ink. */
+  --shadow-red: 3px 3px 0 var(--red);
+  /* The double ink frame around the sheet (the inner line is its border). */
+  --frame: 0 0 0 3px var(--paper), 0 0 0 4px var(--ink);
+  /* Width of the legend column beside the map. */
+  --legend-w: 432px;
+
+  /* Distance of the boxes floating on the map from its edges. */
+  --map-inset: 12px;
+  /*
+   * Room the map's own furniture takes along its edges, kept clear by the readout and toasts:
+   * the coordinate labels along the top and left edges (map.css), and the layer box in the
+   * bottom-right corner (with its inset), which the attribution and toasts stay out of.
+   */
+  --labels-top: 26px;
+  --labels-left: 50px;
+  --layers-w: 300px;
+  --layers-h: 90px;
+
+  /* Legend rows: their height, side padding and the width of a district's swatch. */
+  --row-h: 31px;
+  --row-pad: 0 6px 0 10px;
+  --swatch-w: 26px;
+  /* Smallest touch target in the bottom-sheet layout. */
+  --touch: 40px;
 }

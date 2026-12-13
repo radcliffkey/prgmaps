@@ -1,0 +1,200 @@
+/*
+ * The map's own chrome on the drafting sheet: MapLibre's controls, the scale bar and north
+ * arrow, the pointer cursors. Colours come from tokens.css.
+ */
+
+.maplibregl-map {
+  background: var(--paper);
+  font-family: var(--font);
+}
+
+.maplibregl-canvas-container.is-painting,
+.maplibregl-canvas-container.is-painting canvas {
+  cursor: crosshair;
+}
+
+.maplibregl-canvas {
+  cursor: pointer;
+}
+
+.maplibregl-canvas:active {
+  cursor: grabbing;
+}
+
+/* Inset: the containers clip anything drawn outside the canvas. */
+.maplibregl-canvas:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ------------------------------------------------------------------ zoom and fit buttons */
+
+/*
+ * The selectors below repeat MapLibre's own at the same specificity: this file is imported
+ * after maplibre-gl.css, so the later rule wins without doubling classes.
+ */
+
+.maplibregl-ctrl-top-right .maplibregl-ctrl {
+  margin: 12px 12px 0 0;
+}
+
+.maplibregl-ctrl-group,
+.maplibregl-ctrl-group:not(:empty) {
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  box-shadow: none;
+}
+
+.maplibregl-ctrl-group button {
+  width: 32px;
+  height: 32px;
+  border-radius: 0;
+  color: var(--ink);
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--ink);
+}
+
+@media (hover: hover) {
+  .maplibregl-ctrl button:not(:disabled):hover {
+    background-color: var(--surface-2);
+  }
+}
+
+.maplibregl-ctrl button:not(:disabled):active {
+  background-color: var(--surface-2);
+}
+
+/* The app's outline focus ring, inside the button so its neighbours cannot cover it. */
+.maplibregl-ctrl-group button:focus,
+.maplibregl-ctrl-group button:focus:focus-visible,
+.maplibregl-ctrl-group button:focus:is(:first-child, :last-child) {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.maplibregl-ctrl-group button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: -3px;
+}
+
+/* Hairline plus and minus in ink, drawn as masks so they follow --ink. */
+.maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon,
+.maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon {
+  background: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: 14px 14px;
+}
+
+/* Forced colours would turn the masked background into the button's own colour. */
+@media (forced-colors: active) {
+  .maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon,
+  .maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+}
+
+.maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 0v14M0 7h14' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+.maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M0 7h14' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+.maplibregl-ctrl-group .ctrl-fit {
+  display: grid;
+  place-items: center;
+}
+
+/* ------------------------------------------------------------------ scale bar and north arrow */
+
+/* Lifted above the one-line attribution that runs along the bottom-left edge. */
+.maplibregl-ctrl-bottom-left {
+  bottom: 34px;
+}
+
+.maplibregl-ctrl-bottom-left .maplibregl-ctrl.sheet-scale {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  margin: 0 0 0 16px;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.sheet-scale svg {
+  display: block;
+  overflow: visible;
+}
+
+.sheet-scale text {
+  fill: currentColor;
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.sheet-scale .sheet-north-letter {
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/*
+ * The bottom sheet covers the lower part of the map on narrow screens.
+ * 1000px = MOBILE_MAX_WIDTH in src/ui/layout.ts; change both together.
+ */
+@media (max-width: 1000px) {
+  .maplibregl-ctrl-bottom-left .maplibregl-ctrl.sheet-scale {
+    display: none;
+  }
+
+  .maplibregl-ctrl-top-right .maplibregl-ctrl {
+    margin: 8px 8px 0 0;
+  }
+
+  .maplibregl-ctrl-group button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ------------------------------------------------------------------ graticule coordinates */
+
+.sheet-graticule {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1;
+}
+
+.sheet-graticule span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 1px 2px;
+  background: var(--paper);
+  white-space: nowrap;
+}
+
+/* Right of its meridian, along the top edge. */
+.sheet-graticule-lon {
+  margin: 8px 0 0 2px;
+}
+
+/* Above its parallel, along the left edge. */
+.sheet-graticule-lat {
+  margin: -13px 0 0 6px;
+}

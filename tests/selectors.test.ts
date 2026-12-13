@@ -9,7 +9,7 @@ import {
   separation,
 } from '../src/state/colors';
 import { components } from '../src/state/contiguity';
-import { orderedDistricts, planStats } from '../src/state/selectors';
+import { districtNumber, orderedDistricts, planStats } from '../src/state/selectors';
 import type { Plan } from '../src/state/types';
 import { A, B, C, D, E, F, MINI } from './fixtures/mini';
 
@@ -58,6 +58,11 @@ describe('planStats', () => {
   it('orders districts by creation or by population', () => {
     expect(orderedDistricts(plan, s, false).map((d) => d.id)).toEqual(['d1', 'd2', 'd3']);
     expect(orderedDistricts(plan, s, true).map((d) => d.id)).toEqual(['d2', 'd1', 'd3']);
+  });
+
+  it('numbers districts by creation order, 0 for unknown ids', () => {
+    expect(plan.districts.map((d) => districtNumber(plan, d.id))).toEqual([1, 2, 3]);
+    expect(districtNumber(plan, 'nope')).toBe(0);
   });
 });
 

@@ -4,7 +4,12 @@ import type { AppState, Geo } from './types';
 export const PLAN_KEY = 'prgmaps.plan.v1';
 /** The plan as it was before a share link replaced it. */
 export const BACKUP_KEY = 'prgmaps.plan.backup.v1';
-const PREFS_KEY = 'prgmaps.ui.v1';
+/**
+ * Layer and list preferences. Prefs under an earlier key are ignored and dropped (see savePrefs),
+ * so returning visitors get this design's defaults (no basemap).
+ */
+export const PREFS_KEY = 'prgmaps.ui.v2';
+const LEGACY_PREFS_KEYS = ['prgmaps.ui.v1'];
 
 export type KeyValueStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
@@ -87,7 +92,8 @@ export const DEFAULT_PREFS: Prefs = {
   kuLabels: true,
   districtLabels: true,
   mcOverlay: false,
-  basemap: true,
+  /** The bare drafting sheet; the basemap is an optional underlay. */
+  basemap: false,
   sortByPop: false,
 };
 
@@ -104,6 +110,8 @@ export function loadPrefs(storage: KeyValueStorage): Prefs {
   }
 }
 
+/** Saves the prefs and drops those stored under earlier keys. */
 export function savePrefs(storage: KeyValueStorage, prefs: Prefs): boolean {
+  for (const key of LEGACY_PREFS_KEYS) removeItem(storage, key);
   return write(storage, PREFS_KEY, JSON.stringify(prefs));
 }

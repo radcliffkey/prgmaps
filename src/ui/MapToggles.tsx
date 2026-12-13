@@ -13,28 +13,23 @@ const TOGGLES: [keyof Prefs, string, string?][] = [
   ['basemap', S.toggleBasemap],
 ];
 
-function ToggleList(): JSX.Element {
+/** The layer checkboxes under a "Vrstvy" legend, like a drawing's layer list. */
+function LayerBox({ popover = false }: { popover?: boolean }): JSX.Element {
   const { prefs, commands } = useApp();
   return (
-    <>
+    <fieldset class={`layers${popover ? ' is-popover' : ''}`}>
+      <legend>{S.layers}</legend>
       {TOGGLES.map(([key, label, shortcut]) => (
-        <button
-          key={key}
-          type="button"
-          class={`chip-toggle${key === 'mcOverlay' ? ' chip-mc' : ''}`}
-          aria-pressed={prefs[key]}
-          title={shortcut ? `${label} (${shortcut})` : label}
-          onClick={() => commands.setPrefs({ [key]: !prefs[key] })}
-        >
-          <span class="chip-check" aria-hidden="true" />
+        <label key={key} class={`layer${key === 'mcOverlay' ? ' is-mc' : ''}`} title={shortcut ? `${label} (${shortcut})` : label}>
+          <input type="checkbox" checked={prefs[key]} onChange={(e) => commands.setPrefs({ [key]: e.currentTarget.checked })} />
           {label}
-        </button>
+        </label>
       ))}
-    </>
+    </fieldset>
   );
 }
 
-/** Layer toggles: a row of chips on wide screens, a "Vrstvy" button with a popover on phones. */
+/** Layer toggles: a box in the map's bottom-right corner on wide screens, a "Vrstvy" button with a popover on phones. */
 export function MapToggles({ mobile }: { mobile: boolean }): JSX.Element {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -42,21 +37,17 @@ export function MapToggles({ mobile }: { mobile: boolean }): JSX.Element {
 
   if (!mobile) {
     return (
-      <div class="map-toggles" role="group" aria-label={S.layersLabel}>
-        <ToggleList />
+      <div class="map-toggles" data-map-cover>
+        <LayerBox />
       </div>
     );
   }
   return (
-    <div class="map-toggles is-compact" ref={ref}>
-      <button type="button" class="chip-toggle" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)}>
+    <div class="map-toggles is-compact" ref={ref} data-map-cover>
+      <button type="button" class="map-btn" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)}>
         <LayersIcon /> {S.layers}
       </button>
-      {open && (
-        <div class="layers-popover" role="group" aria-label={S.layersLabel}>
-          <ToggleList />
-        </div>
-      )}
+      {open && <LayerBox popover />}
     </div>
   );
 }

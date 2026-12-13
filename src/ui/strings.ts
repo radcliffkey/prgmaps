@@ -33,12 +33,19 @@ export const S = {
   delete: 'Smazat',
   removeKu: (name: string) => `Odebrat ${name}`,
   customColor: 'Vlastní barva…',
+  patternHeading: 'Šrafura',
+  pattern: (n: number, color: string) => `Vzor ${n} (${color})`,
   sortLabel: 'Řadit',
   sortCreated: 'podle pořadí',
   sortPop: 'podle počtu obyvatel',
-  districtsHeading: 'Městské části',
+  legendHeading: 'Legenda — městské části',
+  colNumber: 'č.',
+  colName: 'název',
+  colKu: 'k.ú.',
+  colPop: 'obyv.',
+  colShare: 'podíl',
 
-  summaryLabel: 'Souhrn',
+  summaryHeading: 'Bilance',
   assignedKu: 'Přiřazeno k.ú.',
   assignedPeople: 'Přiřazeno obyvatel',
   assignedShareLabel: (share: string) => `Přiřazeno ${share} obyvatel`,
@@ -61,6 +68,7 @@ export const S = {
   ],
 
   tooltipUnassigned: 'nepřiřazeno',
+  kuCode: (kod: string) => `k.ú. ${kod}`,
   tooltipToday: (mc: string, share: string, split: boolean) =>
     split ? `dnes převážně ${mc} (${share} plochy)` : `dnes ${mc}`,
   tapAdd: (name: string) => `Přidat do ${name}`,
@@ -69,7 +77,6 @@ export const S = {
   tapStart: 'Začít novou část',
 
   layers: 'Vrstvy',
-  layersLabel: 'Vrstvy mapy',
   toggleKuLabels: 'Názvy k.ú.',
   toggleDistrictLabels: 'Popisky částí',
   toggleMc: 'Současné MČ',

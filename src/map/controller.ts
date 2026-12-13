@@ -6,8 +6,9 @@ import type { KuCode } from '../state/types';
 import { FIT_MARGIN } from '../ui/layout';
 import { S } from '../ui/strings';
 import { createMap } from './createMap';
+import { addGraticuleLabels } from './graticuleLabels';
 import { bindInteraction, createHoverHighlight, type HoverInfo } from './interaction';
-import { addLayers, LAYER, OWN_LAYERS, SRC } from './layers';
+import { addLayers, LAYER, OWN_LAYERS, setUnderlay, SRC } from './layers';
 import { createMapSync } from './sync';
 
 export interface MapController {
@@ -37,8 +38,9 @@ const READOUT_ZOOM = 13.5;
 const FLASH_MS = 1400;
 const READY_TIMEOUT_MS = 8000;
 
-const EXPAND_ICON =
-  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+/** Four corner brackets: the whole city framed. */
+const FIT_ICON =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
 
 /** "Show all of Prague" button, grouped with the zoom buttons. */
 function fitControl(onClick: () => void): IControl {
@@ -49,7 +51,7 @@ function fitControl(onClick: () => void): IControl {
   button.className = 'ctrl-fit';
   button.title = S.fitMap;
   button.setAttribute('aria-label', S.fitMap);
-  button.innerHTML = EXPAND_ICON;
+  button.innerHTML = FIT_ICON;
   button.addEventListener('click', onClick);
   box.append(button);
   return { onAdd: () => box, onRemove: () => box.remove() };
@@ -62,6 +64,8 @@ export async function createMapController(
   data: Dataset,
   store: Store,
   basemap: StyleSpecification | null,
+  /** Applied before the first frame, so a layer that is switched off never shows up. */
+  initialPrefs: Prefs,
   callbacks: MapCallbacks,
 ): Promise<MapController> {
   const map: MapLibreMap = await createMap(container, data.bounds, basemap);
@@ -79,11 +83,13 @@ export async function createMapController(
   });
   map.addControl(fitControl(() => fitAll()), 'top-right');
 
+  /** Everything the basemap toggle hides: the underlay, but not the paper background nor our own river. */
   const basemapLayers = map
     .getStyle()
     .layers.filter((l) => l.type !== 'background' && !OWN_LAYERS.has(l.id))
     .map((l) => l.id);
   addLayers(map, data);
+  const removeGraticuleLabels = addGraticuleLabels(map);
   const sync = createMapSync(map, data);
   sync(null, store.getState().present);
   const unsubscribe = store.subscribe((next, prev) => sync(prev.present, next.present));
@@ -109,19 +115,25 @@ export async function createMapController(
     for (const i of indices) map.setFeatureState({ source: SRC.ku, id: i }, { flash: on });
   };
 
+  const applyPrefs = (next: Prefs): void => {
+    const changed = (key: keyof Prefs): boolean => prefs === null || prefs[key] !== next[key];
+    if (changed('kuLabels')) {
+      for (const id of [LAYER.kuLabels, LAYER.kuLabelsMajor]) map.setLayoutProperty(id, 'visibility', visibility(next.kuLabels));
+    }
+    if (changed('districtLabels')) {
+      for (const id of [LAYER.districtNames, LAYER.districtBadges]) map.setLayoutProperty(id, 'visibility', visibility(next.districtLabels));
+    }
+    if (changed('mcOverlay')) map.setLayoutProperty(LAYER.mc, 'visibility', visibility(next.mcOverlay));
+    if (changed('basemap')) {
+      for (const id of basemapLayers) map.setLayoutProperty(id, 'visibility', visibility(next.basemap));
+      setUnderlay(map, next.basemap && basemapLayers.length > 0);
+    }
+    prefs = next;
+  };
+  applyPrefs(initialPrefs);
+
   return {
-    applyPrefs(next) {
-      const changed = (key: keyof Prefs): boolean => prefs === null || prefs[key] !== next[key];
-      if (changed('kuLabels')) {
-        for (const id of [LAYER.kuLabels, LAYER.kuLabelsMajor]) map.setLayoutProperty(id, 'visibility', visibility(next.kuLabels));
-      }
-      if (changed('districtLabels')) map.setLayoutProperty(LAYER.districtLabels, 'visibility', visibility(next.districtLabels));
-      if (changed('mcOverlay')) map.setLayoutProperty(LAYER.mc, 'visibility', visibility(next.mcOverlay));
-      if (changed('basemap')) {
-        for (const id of basemapLayers) map.setLayoutProperty(id, 'visibility', visibility(next.basemap));
-      }
-      prefs = next;
-    },
+    applyPrefs,
     flash(codes) {
       clearTimeout(flashTimer);
       setFlash(flashed, false);
@@ -146,6 +158,7 @@ export async function createMapController(
       clearTimeout(flashTimer);
       unsubscribe();
       interaction.dispose();
+      removeGraticuleLabels();
       map.remove();
     },
   };

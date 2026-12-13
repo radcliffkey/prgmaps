@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatInt, formatPeople, formatPercent, formatPercent0, plural } from '../src/ui/format';
+import { formatInt, formatPercent, formatPercent0, plural } from '../src/ui/format';
 
 const NBSP = ' ';
 
@@ -24,7 +24,5 @@ describe('format', () => {
       'částí',
       'částí',
     ]);
-    expect(formatPeople(3)).toBe('3 obyvatelé');
-    expect(formatPeople(12345)).toBe(`12${NBSP}345 obyvatel`);
   });
 });

@@ -19,9 +19,6 @@ export function plural(n: number, one: string, few: string, many: string): strin
   return many;
 }
 
-/** "12 345 obyvatel" with the right plural. */
-export const formatPeople = (n: number): string => `${formatInt(n)} ${plural(n, 'obyvatel', 'obyvatelé', 'obyvatel')}`;
-
 /** "12 345 obyv." */
 export const formatPeopleShort = (n: number): string => `${formatInt(n)} obyv.`;
 

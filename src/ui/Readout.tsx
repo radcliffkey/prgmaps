@@ -3,20 +3,23 @@ import type { Observable } from '../state/observable';
 import { useApp } from './context';
 import { useHistory, useObservable } from './hooks';
 import { S } from './strings';
+import { DistrictKey } from './swatch';
 
 function ReadoutBody({ index }: { index: number }): JSX.Element | null {
   const { store, data } = useApp();
-  const { plan } = useHistory(store).present;
+  const { plan, activeId } = useHistory(store).present;
   const ku = data.kus[index];
   if (!ku) return null;
   const owner = plan.districts.find((d) => d.id === plan.assign[ku.kod]);
   return (
-    <div class="readout" aria-label={S.readoutLabel}>
-      <strong>{ku.nazev}</strong>
+    // Not a live region: it changes with every pan, which would drown a screen reader.
+    <div class="readout" role="note" aria-label={S.readoutLabel}>
+      <span class="readout-code">{S.kuCode(ku.kod)}</span>
+      <strong class="readout-name">{ku.nazev}</strong>
       {owner && (
         <span class="readout-district">
-          <span class="dot" style={{ background: owner.color }} />
-          {owner.name}
+          <DistrictKey plan={plan} district={owner} active={owner.id === activeId} />
+          <span class="readout-owner">{owner.name}</span>
         </span>
       )}
     </div>

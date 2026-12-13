@@ -26,15 +26,13 @@ export function Dialog({ title, onClose, children }: { title: string; onClose():
         if (r && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) onClose();
       }}
     >
-      <div class="dialog-body">
-        <header class="dialog-head">
-          <h2>{title}</h2>
-          <button type="button" class="icon-btn" aria-label={S.close} onClick={onClose}>
-            <CloseIcon />
-          </button>
-        </header>
-        {children}
-      </div>
+      <header class="dialog-head">
+        <h2>{title}</h2>
+        <button type="button" class="icon-btn" aria-label={S.close} onClick={onClose}>
+          <CloseIcon size={16} />
+        </button>
+      </header>
+      <div class="dialog-body">{children}</div>
     </dialog>
   );
 }
