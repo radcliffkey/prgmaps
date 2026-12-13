@@ -96,9 +96,10 @@ tests/              vitest unit tests
   the source; the active district's red hatch and outline come from a second,
   one-feature source. District borders, the Prague outline and the active-district
   outline are derived from the TopoJSON topology (`mesh` / `merge`), so they always
-  follow shared k.ú. borders exactly. District labels are a symbol layer (with
-  generated number-badge images) so MapLibre's collision detection keeps them from
-  overlapping each other and the k.ú. labels.
+  follow shared k.ú. borders exactly. District labels are two symbol layers,
+  generated number-badge images over the names, so MapLibre's collision detection keeps
+  them from overlapping each other and the k.ú. labels, and where space is short a name
+  gives way before any badge does.
 - **Share link**: `#p=1.<base64url(deflate-raw(JSON))>` with
   `{d: [[name, paletteIndex | "#hex"], …], a: [districtNo per k.ú. in code order]}`.
 

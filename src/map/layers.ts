@@ -45,7 +45,8 @@ export const LAYER = {
   hoverLine: 'ku-hover-line',
   kuLabelsMajor: 'ku-labels-major',
   kuLabels: 'ku-labels',
-  districtLabels: 'district-labels',
+  districtNames: 'district-names',
+  districtBadges: 'district-badges',
 } as const;
 
 /** The ink hatch layer of pattern `id` (see addLayers). */
@@ -65,6 +66,11 @@ const MAJOR_KU_COUNT = 20;
 const DISTRICT_DETAIL_ZOOM = 11.5;
 /** From this zoom district labels shrink to a small badge with the name beside it (the k.ú. labels take over). */
 const DISTRICT_DOT_ZOOM = 12.3;
+
+/** Distance of a district name from the centre of its badge, in ems: below it, and beside the small one. */
+const NAME_OFFSET = 1.35;
+const NAME_OFFSET_DOT = 1;
+const NAME_PADDING = 2;
 
 const FONT_REGULAR = ['Noto Sans Regular'];
 /** Size of a population line relative to the name above it. */
@@ -367,20 +373,19 @@ export function addLayers(map: MapLibreMap, data: Dataset): void {
     // close to the small digits and only full contrast keeps them readable.
     ['get', 'popText'], { 'font-scale': POP_SCALE, 'text-font': ['literal', FONT_REGULAR], 'text-color': INK.ink },
   ];
-  /** Many districts (compact): bare number badges, only the active one keeps its name. */
-  const badgeOnly: ExpressionSpecification = ['all', ['get', 'compact'], ['!', ['get', 'active']]];
+  // Names in a layer under the badges: MapLibre places upper layers first, so every badge gets
+  // its place before any name does and a name that does not fit gives way, never a badge. The
+  // name starts clear of its own badge's collision box, which it would otherwise run into.
   map.addLayer({
-    id: LAYER.districtLabels,
+    id: LAYER.districtNames,
     type: 'symbol',
     source: SRC.districtPoints,
     layout: {
-      'icon-image': ['get', 'icon'],
-      'icon-size': ['step', ['zoom'], 1, DISTRICT_DOT_ZOOM, 0.75],
-      'icon-padding': 2,
+      // With many districts (compact) the population line is left out: the names need the room.
       'text-field': [
         'step', ['zoom'],
-        ['case', badgeOnly, '', name],
-        DISTRICT_DETAIL_ZOOM, ['case', badgeOnly, '', ['get', 'compact'], name, nameAndPop],
+        name,
+        DISTRICT_DETAIL_ZOOM, ['case', ['get', 'compact'], name, nameAndPop],
         DISTRICT_DOT_ZOOM, name,
       ],
       'text-font': FONT_BOLD,
@@ -390,8 +395,8 @@ export function addLayers(map: MapLibreMap, data: Dataset): void {
       'text-max-width': 12,
       // Name under the badge; in the zoomed-in mode beside the smaller badge.
       'text-anchor': ['step', ['zoom'], 'top', DISTRICT_DOT_ZOOM, 'left'],
-      'text-offset': ['step', ['zoom'], ['literal', [0, 1.05]], DISTRICT_DOT_ZOOM, ['literal', [0.9, 0]]],
-      'text-padding': 4,
+      'text-offset': ['step', ['zoom'], ['literal', [0, NAME_OFFSET]], DISTRICT_DOT_ZOOM, ['literal', [NAME_OFFSET_DOT, 0]]],
+      'text-padding': NAME_PADDING,
       'symbol-sort-key': ['-', 0, ['get', 'pop']],
       'symbol-z-order': 'source',
     },
@@ -399,6 +404,18 @@ export function addLayers(map: MapLibreMap, data: Dataset): void {
       'text-color': ['case', ['get', 'active'], INK.red, INK.ink],
       'text-halo-color': INK.paper,
       'text-halo-width': 2,
+    },
+  });
+  map.addLayer({
+    id: LAYER.districtBadges,
+    type: 'symbol',
+    source: SRC.districtPoints,
+    layout: {
+      'icon-image': ['get', 'icon'],
+      'icon-size': ['step', ['zoom'], 1, DISTRICT_DOT_ZOOM, 0.75],
+      'icon-padding': 0,
+      'symbol-sort-key': ['-', 0, ['get', 'pop']],
+      'symbol-z-order': 'source',
     },
   });
 }

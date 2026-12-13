@@ -119,7 +119,9 @@ export async function createMapController(
       if (changed('kuLabels')) {
         for (const id of [LAYER.kuLabels, LAYER.kuLabelsMajor]) map.setLayoutProperty(id, 'visibility', visibility(next.kuLabels));
       }
-      if (changed('districtLabels')) map.setLayoutProperty(LAYER.districtLabels, 'visibility', visibility(next.districtLabels));
+      if (changed('districtLabels')) {
+        for (const id of [LAYER.districtNames, LAYER.districtBadges]) map.setLayoutProperty(id, 'visibility', visibility(next.districtLabels));
+      }
       if (changed('mcOverlay')) map.setLayoutProperty(LAYER.mc, 'visibility', visibility(next.mcOverlay));
       if (changed('basemap')) {
         for (const id of basemapLayers) map.setLayoutProperty(id, 'visibility', visibility(next.basemap));

@@ -14,7 +14,7 @@ const PIXEL_RATIO = 2;
 const RADIUS = 10;
 const STROKE = 1.4;
 const SIZE = 2 * RADIUS + 4;
-/** With more districts than this, labels are bare number badges (the legend has the names), except the active one. */
+/** With more districts than this, labels leave out the population line. */
 const COMPACT_ABOVE = 20;
 const BADGE_PREFIX = 'badge-';
 
