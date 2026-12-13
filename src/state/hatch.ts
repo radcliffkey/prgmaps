@@ -1,5 +1,5 @@
 import { SHEET } from '../styles/sheet';
-import { luminance, mixHex, PALETTE, rgbOf } from './colors';
+import { HUES, luminance, mixHex, PALETTE, rgbOf } from './colors';
 
 /**
  * Districts are drawn like on a cadastral sheet: an ink hatch over a light tint of the
@@ -11,10 +11,9 @@ import { luminance, mixHex, PALETTE, rgbOf } from './colors';
 
 /** Size of one seamlessly repeating hatch tile, in px. */
 export const HATCH_TILE = 10;
-/** Number of palette hues, each with its own pattern geometry. */
-const HUES = PALETTE.length / 2;
 /**
- * Number of distinct hatch patterns: one per palette colour. Ids below HUES are the mid tier,
+ * Number of distinct hatch patterns: one per palette colour, each hue with its own geometry. Ids
+ * below HUES are the mid tier,
  * `id + HUES` the light tier of the same hue: the same geometry in finer strokes.
  */
 export const HATCH_COUNT = 2 * HUES;
@@ -31,8 +30,9 @@ const THIN = 0.9;
 /** Stroke widths and dot radii of the light tier relative to the mid tier. */
 const LIGHT_WEIGHT = 0.65;
 
-const line = (x1: number, y1: number, x2: number, y2: number, width = THIN, dash?: readonly number[]): HatchShape =>
-  dash ? { kind: 'line', x1, y1, x2, y2, width, dash } : { kind: 'line', x1, y1, x2, y2, width };
+const line = (x1: number, y1: number, x2: number, y2: number, width = THIN, dash?: readonly number[]): HatchShape => ({
+  kind: 'line', x1, y1, x2, y2, width, dash,
+});
 
 /**
  * Lines of slope ↗ (`x + y = c`) or ↘ (`x - y = c - T`) every `step` px, `step` dividing T,
@@ -97,9 +97,9 @@ const weighted = (shapes: readonly HatchShape[], k: number): HatchShape[] =>
 
 const PATTERNS: readonly (readonly HatchShape[])[] = [...HUE_PATTERNS, ...HUE_PATTERNS.map((p) => weighted(p, LIGHT_WEIGHT))];
 
-/** Shapes of pattern `id` (taken modulo HATCH_COUNT) inside one tile, in tile px. */
+/** Shapes of pattern `id` (0..HATCH_COUNT-1) inside one tile, in tile px. */
 export function hatchShapes(id: number): readonly HatchShape[] {
-  return PATTERNS[((Math.trunc(id) % HATCH_COUNT) + HATCH_COUNT) % HATCH_COUNT]!;
+  return PATTERNS[id]!;
 }
 
 export interface Hatch {
@@ -111,8 +111,8 @@ export interface Hatch {
 
 /**
  * How far the tint moves from the district colour toward paper, per tier. Both stay pale washes
- * (ink on paper first); the light tier is paler still, so together with its finer strokes the
- * two tiers of a hue differ by about 1.3:1 in tint rather than the 1.15:1 of the colours.
+ * (ink on paper first); the light tier is paler still, which with its finer strokes keeps the
+ * two tiers of a hue apart (about 1.3:1 in tint).
  */
 const TINT_MIX = { mid: 0.62, light: 0.84 } as const;
 
@@ -173,8 +173,8 @@ export function hatchOf(color: string): Hatch {
 const num = (n: number): string => String(Math.round(n * 1000) / 1000);
 const attr = (s: string): string => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-/** One hatch tile as a standalone SVG document; `tint` null leaves the background transparent. */
-export function hatchSvg(id: number, ink: string, tint: string | null): string {
+/** One hatch tile as a standalone SVG document with a transparent background. */
+export function hatchSvg(id: number, ink: string): string {
   const body = hatchShapes(id)
     .map((s) =>
       s.kind === 'dot'
@@ -184,11 +184,18 @@ export function hatchSvg(id: number, ink: string, tint: string | null): string {
           '/>',
     )
     .join('');
-  const bg = tint === null ? '' : `<rect width="${T}" height="${T}" fill="${attr(tint)}"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${T}" height="${T}" viewBox="0 0 ${T} ${T}">${bg}${body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${T}" height="${T}" viewBox="0 0 ${T} ${T}">${body}</svg>`;
 }
 
-/** The tile as a CSS `background-image` value (backgrounds repeat by default). */
-export function hatchCssUrl(id: number, ink: string, tint: string | null): string {
-  return `url("data:image/svg+xml,${encodeURIComponent(hatchSvg(id, ink, tint))}")`;
+const cssUrlCache = new Map<string, string>();
+
+/**
+ * The tile as a CSS `background-image` value (backgrounds repeat by default), to go over the
+ * tint as background colour. Cached: the UI asks for the same few tiles on every render.
+ */
+export function hatchCssUrl(id: number, ink: string): string {
+  const key = `${id} ${ink}`;
+  let url = cssUrlCache.get(key);
+  if (url === undefined) cssUrlCache.set(key, (url = `url("data:image/svg+xml,${encodeURIComponent(hatchSvg(id, ink))}")`));
+  return url;
 }

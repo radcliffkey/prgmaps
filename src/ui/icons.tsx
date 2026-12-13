@@ -49,7 +49,7 @@ export function LogoMark(): JSX.Element {
 
 /** The ▼ that marks the column the legend is sorted by. */
 export const SortMark = () => (
-  <svg class="sort-mark" width="8" height="6" viewBox="0 0 8 6" aria-hidden="true">
+  <svg width="8" height="6" viewBox="0 0 8 6" aria-hidden="true">
     <path d="M0 0h8L4 6z" fill="currentColor" />
   </svg>
 );

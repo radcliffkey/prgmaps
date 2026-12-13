@@ -181,7 +181,7 @@ export function App({ store, data, storage, basemap }: Props): JSX.Element {
       if (cancelled) return;
       if (!style) toast(S.toastBasemapFailed, 'error');
       try {
-        const c = await createMapController(el, data, store, style, { onHover: hover.set, onCenterKu: centerKu.set });
+        const c = await createMapController(el, data, store, style, prefsRef.current, { onHover: hover.set, onCenterKu: centerKu.set });
         if (cancelled) {
           c.destroy();
           return;

@@ -15,7 +15,7 @@ interface Props {
   activeId: DistrictId | null;
 }
 
-/** The assigned share as a stacked bar of district hatches, as in the legend (the active one in red), over a 0–100 % ruler. */
+/** The assigned share as a stacked bar of district hatches, as in the legend, the active one solid red, over a 0–100 % ruler. */
 function StackBar({ plan, stats, activeId }: Props): JSX.Element {
   const nonEmpty = plan.districts.filter((d) => (stats.byDistrict.get(d.id)?.kuCount ?? 0) > 0);
   return (

@@ -1,6 +1,6 @@
 import type { JSX } from 'preact';
 import { memo } from 'preact/compat';
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { MAX_NAME_LENGTH } from '../state/plan';
 import type { DistrictStats } from '../state/selectors';
 import type { District } from '../state/types';
@@ -31,14 +31,6 @@ export function NumberCells({ kuCount, pop, share }: { kuCount: number; pop: num
   );
 }
 
-/**
- * A click that completes a double click. Destructive buttons ignore it: it was aimed at the
- * row that was under the pointer a moment ago, which a list that could not hold still moved away.
- */
-const isSecondClick = (e: MouseEvent): boolean => e.detail > 1;
-/** Longest wait for the second click of a double click (the usual system default). */
-const DOUBLE_CLICK_MS = 500;
-
 interface Props {
   district: District;
   /** The district's number in creation order, shown on the map as well. */
@@ -65,24 +57,21 @@ export const DistrictRow = memo(function DistrictRow({ district, number, stats, 
     inputRef.current?.focus();
     inputRef.current?.select();
   }, [editing]);
-  // A click on the row keeps it where it was, before the browser paints: rows above it may
-  // just have collapsed (the previously active one), and the second click of a double click
-  // must land on this row again, not on whatever moved under the pointer.
+  // A clicked row stays where it was, before the browser paints: rows above it may just have
+  // collapsed (the previously active one), and it should not jump from under the pointer. A row
+  // activated elsewhere (map, keyboard) is scrolled into view instead.
   useLayoutEffect(() => {
     const before = clickTopRef.current;
-    const row = rowRef.current;
-    const scroller = row?.closest('.panel-scroll');
-    if (before === null || !row || !scroller) return;
-    scroller.scrollTop += row.getBoundingClientRect().top - before;
-  }, [active]);
-  // A row activated elsewhere (map, keyboard) is scrolled into view. One activated by a click
-  // is not: scrolling would put its rename / delete buttons where a double click lands.
-  useEffect(() => {
-    const clicked = clickTopRef.current !== null;
     clickTopRef.current = null;
-    if (!active || clicked) return;
-    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    rowRef.current?.scrollIntoView({ block: 'nearest', behavior: smooth ? 'smooth' : 'auto' });
+    const row = rowRef.current;
+    if (!row) return;
+    if (before !== null) {
+      const scroller = row.closest('.panel-scroll');
+      if (scroller) scroller.scrollTop += row.getBoundingClientRect().top - before;
+    } else if (active) {
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      row.scrollIntoView({ block: 'nearest', behavior: smooth ? 'smooth' : 'auto' });
+    }
   }, [active]);
 
   const finishRename = (commit: boolean): void => {
@@ -90,28 +79,16 @@ export const DistrictRow = memo(function DistrictRow({ district, number, stats, 
     if (commit) store.dispatch({ type: 'renameDistrict', id: district.id, name: value });
     commands.startRename(null);
   };
-  // The second click of a double click (which renames) must not toggle the row back.
-  const onSelectClick = (e: MouseEvent): void => {
-    if (e.detail > 1) return;
+  // Only ever a single click: the panel takes the further clicks of a double click (see Panel).
+  const onSelectClick = (): void => {
     clickTopRef.current = rowRef.current?.getBoundingClientRect().top ?? null;
     store.dispatch({ type: 'setActive', id: active ? null : district.id });
-    if (e.detail === 1) renameOnDoubleClick();
-  };
-  // The double click renames the row its first click hit, wherever its second click lands:
-  // where the list cannot hold the row still, that may be another row or a member.
-  const renameOnDoubleClick = (): void => {
-    const rename = (ev: MouseEvent): void => {
-      ev.stopPropagation();
-      commands.startRename(district.id);
-    };
-    window.addEventListener('dblclick', rename, { capture: true, once: true });
-    setTimeout(() => window.removeEventListener('dblclick', rename, { capture: true }), DOUBLE_CLICK_MS);
   };
 
   return (
     <li ref={rowRef} class={`district${active ? ' is-active' : ''}`}>
       <div class="district-row">
-        <span class="district-no">{number}</span>
+        <span class={`district-no${number > 99 ? ' is-long' : ''}`}>{number}</span>
         <div class="swatch-wrap">
           <button
             type="button"
@@ -151,6 +128,7 @@ export const DistrictRow = memo(function DistrictRow({ district, number, stats, 
           <button
             type="button"
             class="district-select"
+            data-district={district.id}
             aria-pressed={active}
             onClick={onSelectClick}
           >
@@ -190,9 +168,7 @@ export const DistrictRow = memo(function DistrictRow({ district, number, stats, 
             class="icon-btn"
             aria-label={`${S.delete}: ${district.name}`}
             title={S.delete}
-            onClick={(e) => {
-              if (!isSecondClick(e)) commands.deleteDistrict(district.id);
-            }}
+            onClick={() => commands.deleteDistrict(district.id)}
           >
             <TrashIcon />
             {S.delete}
@@ -214,8 +190,7 @@ export const DistrictRow = memo(function DistrictRow({ district, number, stats, 
                   class="icon-btn x-btn"
                   aria-label={S.removeKu(ku.nazev)}
                   title={S.removeKu(ku.nazev)}
-                  onClick={(e) => {
-                    if (isSecondClick(e)) return;
+                  onClick={() => {
                     map?.highlight(null);
                     store.dispatch({ type: 'unassignKu', kod });
                   }}

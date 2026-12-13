@@ -6,7 +6,9 @@ import { MOBILE_QUERY } from '../ui/layout';
 const EDGE_PX = 48;
 /** In the bottom-sheet layout the "Vrstvy" button sits in the top-left corner: top labels start right of it. */
 const MOBILE_TOP_LEFT_PX = 112;
-/** Top labels (about 44 px wide) end left of the zoom buttons in the top-right corner. */
+/** On wide screens the scale bar and north arrow stand in the bottom-left corner, up to 78 px above the bottom edge: left labels end above them. */
+const SCALE_TOP_PX = 88;
+/** Top labels (about 40 px wide) end left of the zoom buttons in the top-right corner. */
 const TOP_RIGHT_PX = 96;
 
 /**
@@ -39,6 +41,7 @@ export function addGraticuleLabels(map: MapLibreMap): () => void {
     const width = box.clientWidth;
     const height = box.clientHeight;
     const topLeft = mobile.matches ? MOBILE_TOP_LEFT_PX : EDGE_PX;
+    const leftBottom = mobile.matches ? EDGE_PX : SCALE_TOP_PX;
     const b = map.getBounds();
     const seen = new Set<string>();
     for (const t of graticuleTicks(b.getWest(), b.getEast())) {
@@ -49,7 +52,7 @@ export function addGraticuleLabels(map: MapLibreMap): () => void {
     }
     for (const t of graticuleTicks(b.getSouth(), b.getNorth())) {
       const y = map.project([b.getWest(), t.deg]).y;
-      if (y < EDGE_PX || y > height - EDGE_PX) continue;
+      if (y < EDGE_PX || y > height - leftBottom) continue;
       place(`lat${t.text}`, t.text, 0, y, 'lat');
       seen.add(`lat${t.text}`);
     }

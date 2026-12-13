@@ -86,10 +86,8 @@ export class SheetScaleControl implements IControl {
 
   constructor() {
     this.box.className = 'maplibregl-ctrl sheet-scale';
-    this.scale.className = 'sheet-scale-bar';
     this.scale.setAttribute('role', 'img');
     const north = document.createElement('div');
-    north.className = 'sheet-north';
     north.setAttribute('role', 'img');
     north.setAttribute('aria-label', NORTH_LABEL);
     north.innerHTML = NORTH_SVG;

@@ -1,5 +1,5 @@
 import type { JSX } from 'preact';
-import { districtNumber, orderedDistricts, type PlanStats } from '../state/selectors';
+import { orderedDistricts, type PlanStats } from '../state/selectors';
 import type { AppState } from '../state/types';
 import { DistrictRow, NumberCells } from './DistrictRow';
 import { useApp } from './context';
@@ -67,6 +67,8 @@ function ColumnHead(): JSX.Element {
 export function DistrictList({ state, stats }: { state: AppState; stats: PlanStats }): JSX.Element {
   const { map, prefs, editingId } = useApp();
   const districts = orderedDistricts(state.plan, stats, prefs.sortByPop);
+  // Numbers follow creation order whatever the list is sorted by (see districtNumber).
+  const numbers = new Map(state.plan.districts.map((d, i) => [d.id, i + 1]));
   const { unassigned } = stats;
 
   return (
@@ -85,7 +87,7 @@ export function DistrictList({ state, stats }: { state: AppState; stats: PlanSta
               <DistrictRow
                 key={d.id}
                 district={d}
-                number={districtNumber(state.plan, d.id)}
+                number={numbers.get(d.id)!}
                 stats={stats.byDistrict.get(d.id)!}
                 active={d.id === state.activeId}
                 editing={d.id === editingId}

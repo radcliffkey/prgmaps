@@ -54,7 +54,7 @@ function Toast({ item, onDismiss }: { item: ToastItem; onDismiss(id: number): vo
         </button>
       )}
       <button type="button" class="icon-btn toast-close" aria-label={S.close} onClick={() => onDismiss(item.id)}>
-        <CloseIcon size={14} />
+        <CloseIcon />
       </button>
     </div>
   );

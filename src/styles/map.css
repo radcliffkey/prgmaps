@@ -147,7 +147,10 @@
   font-weight: 700;
 }
 
-/* The bottom sheet covers the lower part of the map on narrow screens. */
+/*
+ * The bottom sheet covers the lower part of the map on narrow screens.
+ * 1000px = MOBILE_MAX_WIDTH in src/ui/layout.ts; change both together.
+ */
 @media (max-width: 1000px) {
   .maplibregl-ctrl-bottom-left .maplibregl-ctrl.sheet-scale {
     display: none;

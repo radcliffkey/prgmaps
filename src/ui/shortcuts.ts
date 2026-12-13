@@ -33,6 +33,7 @@ export interface ElementTraits {
   editable: boolean;
 }
 
+/** Classifies a focused element: a checkbox counts as a button, a `<button>` with another role (a menu item) as 'other'. */
 export function kindOfElement({ tag, type, role, editable }: ElementTraits): ShortcutTarget {
   // A checkbox (the layer toggles) takes no typing: shortcuts keep working after a click on one.
   if (tag === 'INPUT' && type === 'checkbox') return 'button';

@@ -1,6 +1,6 @@
 /**
- * Widest viewport with the bottom-sheet layout. The CSS media queries in app.css repeat
- * this number (CSS cannot import it); change both together.
+ * Widest viewport with the bottom-sheet layout. The CSS media queries in app.css and map.css
+ * repeat this number (CSS cannot import it); change both together.
  */
 const MOBILE_MAX_WIDTH = 1000;
 export const MOBILE_QUERY = `(max-width: ${MOBILE_MAX_WIDTH}px)`;
@@ -61,7 +61,7 @@ export function mapPadding(map: Rect, covers: readonly Rect[]): Padding {
   return { top: Math.round(pad.top), right: Math.round(pad.right), bottom: Math.round(pad.bottom), left: Math.round(pad.left) };
 }
 
-export const samePadding = (a: Padding, b: Padding): boolean =>
+const samePadding = (a: Padding, b: Padding): boolean =>
   a.top === b.top && a.right === b.right && a.bottom === b.bottom && a.left === b.left;
 
 /** What fitting the city into the map depends on: the size of the map area and its padding. */

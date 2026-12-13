@@ -183,9 +183,10 @@ describe('persistence', () => {
     storage.setItem('prgmaps.ui.v1', JSON.stringify({ ...DEFAULT_PREFS, basemap: true, kuLabels: false }));
     const prefs = loadPrefs(storage);
     expect(prefs).toEqual(DEFAULT_PREFS);
-    expect(savePrefs(storage, prefs)).toBe(true);
+    const changed = { ...prefs, kuLabels: false };
+    expect(savePrefs(storage, changed)).toBe(true);
     expect(storage.data.has('prgmaps.ui.v1')).toBe(false);
-    expect(loadPrefs(storage)).toEqual(DEFAULT_PREFS);
+    expect(loadPrefs(storage)).toEqual(changed);
     expect(loadPlan(storage, MINI)).toEqual({ plan, activeId: 'd1' });
   });
 });

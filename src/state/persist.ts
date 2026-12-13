@@ -5,8 +5,8 @@ export const PLAN_KEY = 'prgmaps.plan.v1';
 /** The plan as it was before a share link replaced it. */
 export const BACKUP_KEY = 'prgmaps.plan.backup.v1';
 /**
- * Layer and list preferences. v2 came with the drafting-sheet design, whose defaults (no basemap)
- * every earlier visitor would otherwise never see: their v1 prefs, saved on every visit, are dropped.
+ * Layer and list preferences. Prefs under an earlier key are ignored and dropped (see savePrefs),
+ * so returning visitors get this design's defaults (no basemap).
  */
 export const PREFS_KEY = 'prgmaps.ui.v2';
 const LEGACY_PREFS_KEYS = ['prgmaps.ui.v1'];

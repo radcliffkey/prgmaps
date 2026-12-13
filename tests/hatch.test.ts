@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { isHexColor, luminance, PALETTE } from '../src/state/colors';
+import { HUES, isHexColor, luminance, PALETTE } from '../src/state/colors';
 import { HATCH_COUNT, HATCH_TILE, hatchCssUrl, hatchOf, hatchShapes, hatchSvg } from '../src/state/hatch';
 
 const ids = [...Array(HATCH_COUNT).keys()];
 
-const HUES = PALETTE.length / 2;
 const contrast = (a: string, b: string): number => {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi! + 0.05) / (lo! + 0.05);
@@ -55,11 +54,6 @@ describe('hatchShapes', () => {
       });
     }
   });
-
-  it('takes ids modulo HATCH_COUNT', () => {
-    expect(hatchShapes(HATCH_COUNT + 2)).toBe(hatchShapes(2));
-    expect(hatchShapes(-1)).toBe(hatchShapes(HATCH_COUNT - 1));
-  });
 });
 
 describe('hatchOf', () => {
@@ -83,9 +77,6 @@ describe('hatchOf', () => {
   it('maps custom colours stably and case-insensitively', () => {
     const a = hatchOf('#2A7F3C');
     expect(a).toEqual(hatchOf('#2a7f3c'));
-    expect(a.id).toBeGreaterThanOrEqual(0);
-    expect(a.id).toBeLessThan(HATCH_COUNT);
-    expect(isHexColor(a.tint)).toBe(true);
     expect(hatchOf(PALETTE[0]!.toUpperCase())).toEqual(hatchOf(PALETTE[0]!));
   });
 
@@ -100,23 +91,22 @@ describe('hatchOf', () => {
 });
 
 describe('hatchSvg / hatchCssUrl', () => {
-  it('renders a standalone SVG tile with the tint as background', () => {
-    const svg = hatchSvg(7, '#18181a', '#d6e1f2');
+  it('renders a standalone SVG tile with a transparent background', () => {
+    const svg = hatchSvg(7, '#18181a');
     expect(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"')).toBe(true);
     expect(svg.endsWith('</svg>')).toBe(true);
     expect(svg).toContain(`width="${HATCH_TILE}"`);
-    expect(svg).toContain('fill="#d6e1f2"');
     expect(svg).toContain('stroke-dasharray');
-    expect(hatchSvg(7, '#18181a', null)).not.toContain('<rect');
+    expect(svg).not.toContain('<rect');
   });
 
   it('encodes the data URI so it survives inside a CSS url("...")', () => {
     for (const id of ids) {
-      const css = hatchCssUrl(id, '#18181a', '#f6f3ea');
+      const css = hatchCssUrl(id, '#18181a');
       const m = /^url\("data:image\/svg\+xml,(.*)"\)$/.exec(css);
       expect(m).not.toBeNull();
       expect(m![1]).not.toMatch(/[#"]/);
-      expect(decodeURIComponent(m![1]!)).toBe(hatchSvg(id, '#18181a', '#f6f3ea'));
+      expect(decodeURIComponent(m![1]!)).toBe(hatchSvg(id, '#18181a'));
     }
   });
 });

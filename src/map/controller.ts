@@ -64,6 +64,8 @@ export async function createMapController(
   data: Dataset,
   store: Store,
   basemap: StyleSpecification | null,
+  /** Applied before the first frame, so a layer that is switched off never shows up. */
+  initialPrefs: Prefs,
   callbacks: MapCallbacks,
 ): Promise<MapController> {
   const map: MapLibreMap = await createMap(container, data.bounds, basemap);
@@ -113,22 +115,25 @@ export async function createMapController(
     for (const i of indices) map.setFeatureState({ source: SRC.ku, id: i }, { flash: on });
   };
 
+  const applyPrefs = (next: Prefs): void => {
+    const changed = (key: keyof Prefs): boolean => prefs === null || prefs[key] !== next[key];
+    if (changed('kuLabels')) {
+      for (const id of [LAYER.kuLabels, LAYER.kuLabelsMajor]) map.setLayoutProperty(id, 'visibility', visibility(next.kuLabels));
+    }
+    if (changed('districtLabels')) {
+      for (const id of [LAYER.districtNames, LAYER.districtBadges]) map.setLayoutProperty(id, 'visibility', visibility(next.districtLabels));
+    }
+    if (changed('mcOverlay')) map.setLayoutProperty(LAYER.mc, 'visibility', visibility(next.mcOverlay));
+    if (changed('basemap')) {
+      for (const id of basemapLayers) map.setLayoutProperty(id, 'visibility', visibility(next.basemap));
+      setUnderlay(map, next.basemap && basemapLayers.length > 0);
+    }
+    prefs = next;
+  };
+  applyPrefs(initialPrefs);
+
   return {
-    applyPrefs(next) {
-      const changed = (key: keyof Prefs): boolean => prefs === null || prefs[key] !== next[key];
-      if (changed('kuLabels')) {
-        for (const id of [LAYER.kuLabels, LAYER.kuLabelsMajor]) map.setLayoutProperty(id, 'visibility', visibility(next.kuLabels));
-      }
-      if (changed('districtLabels')) {
-        for (const id of [LAYER.districtNames, LAYER.districtBadges]) map.setLayoutProperty(id, 'visibility', visibility(next.districtLabels));
-      }
-      if (changed('mcOverlay')) map.setLayoutProperty(LAYER.mc, 'visibility', visibility(next.mcOverlay));
-      if (changed('basemap')) {
-        for (const id of basemapLayers) map.setLayoutProperty(id, 'visibility', visibility(next.basemap));
-        setUnderlay(map, next.basemap && basemapLayers.length > 0);
-      }
-      prefs = next;
-    },
+    applyPrefs,
     flash(codes) {
       clearTimeout(flashTimer);
       setFlash(flashed, false);

@@ -2,7 +2,7 @@ import type { FeatureCollection, LineString } from 'geojson';
 import type { Bbox } from './geometry';
 
 /** Angle in whole arc-minutes as on a map sheet: 50°05′. Only for non-negative angles (Prague). */
-export function formatDegMin(totalMinutes: number): string {
+function formatDegMin(totalMinutes: number): string {
   const deg = Math.floor(totalMinutes / 60);
   return `${deg}°${String(totalMinutes - deg * 60).padStart(2, '0')}′`;
 }

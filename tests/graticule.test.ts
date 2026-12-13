@@ -1,17 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { formatDegMin, graticuleLines, graticuleTicks } from '../src/geo/graticule';
+import { graticuleLines, graticuleTicks } from '../src/geo/graticule';
 import type { Bbox } from '../src/geo/geometry';
 
 /** Roughly Prague with the pannable margin around it. */
 const EXTENT: Bbox = [13.4244, 49.4419, 15.5068, 50.6773];
-
-describe('formatDegMin', () => {
-  it('writes degrees and zero-padded minutes', () => {
-    expect(formatDegMin(50 * 60 + 5)).toBe('50°05′');
-    expect(formatDegMin(14 * 60 + 25)).toBe('14°25′');
-    expect(formatDegMin(50 * 60)).toBe('50°00′');
-  });
-});
 
 describe('graticuleTicks', () => {
   it('lists the 5′ multiples inside the range', () => {

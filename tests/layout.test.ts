@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mapFrame, mapPadding, sameFrame, samePadding } from '../src/ui/layout';
+import { mapFrame, mapPadding, sameFrame } from '../src/ui/layout';
 
 const rect = (left: number, top: number, width: number, height: number) => ({
   left,
@@ -20,8 +20,11 @@ describe('mapPadding', () => {
     expect(mapPadding(map, [rect(720, 800, 262, 74)])).toEqual({ top: 0, right: 0, bottom: 86, left: 0 });
   });
 
-  it('pads the side for a tall, narrow column in a top corner (zoom buttons)', () => {
-    expect(mapPadding(map, [rect(948, 71, 34, 110)])).toEqual({ top: 0, right: 46, bottom: 0, left: 0 });
+  it.each([
+    ['a tall, narrow column in a top corner (zoom buttons)', map, rect(948, 71, 34, 110), 46],
+    ['a side panel that overlaps the map', rect(0, 0, 1440, 900), rect(1044, 16, 380, 868), 396],
+  ])('pads the side for %s', (_what, area, cover, right) => {
+    expect(mapPadding(area, [cover])).toEqual({ top: 0, right, bottom: 0, left: 0 });
   });
 
   it('takes the largest cover on every edge', () => {
@@ -33,11 +36,10 @@ describe('mapPadding', () => {
     expect(mapPadding(map, [rect(900, 0, 200, 300)])).toEqual({ top: 0, right: 94, bottom: 0, left: 0 });
   });
 
-  it('keeps clear of a bottom sheet, expanded or collapsed, and of a button above it', () => {
+  it('keeps clear of a bottom sheet, expanded or collapsed', () => {
     const phone = rect(0, 52, 390, 792);
     expect(mapPadding(phone, [rect(0, 473, 390, 371)])).toEqual({ top: 0, right: 0, bottom: 371, left: 0 });
     expect(mapPadding(phone, [rect(0, 780, 390, 64)])).toEqual({ top: 0, right: 0, bottom: 64, left: 0 });
-    expect(mapPadding(phone, [rect(0, 780, 390, 64), rect(354, 744, 28, 28)])).toEqual({ top: 0, right: 0, bottom: 100, left: 0 });
   });
 
   it('extends the sheet by a button floating just above it instead of padding from the top', () => {
@@ -59,20 +61,8 @@ describe('mapPadding', () => {
     expect(mapPadding(phone, [rect(8, 60, 92, 36)])).toEqual({ top: 44, right: 0, bottom: 0, left: 0 });
   });
 
-  it('keeps clear of a side panel that overlaps the map', () => {
-    expect(mapPadding(rect(0, 0, 1440, 900), [rect(1044, 16, 380, 868)])).toEqual({ top: 0, right: 396, bottom: 0, left: 0 });
-  });
-
   it('is zero for an empty map', () => {
     expect(mapPadding(rect(0, 0, 0, 0), [rect(0, 0, 10, 10)])).toEqual({ top: 0, right: 0, bottom: 0, left: 0 });
-  });
-});
-
-describe('samePadding', () => {
-  it('compares all four edges', () => {
-    const p = { top: 1, right: 2, bottom: 3, left: 4 };
-    expect(samePadding(p, { ...p })).toBe(true);
-    expect(samePadding(p, { ...p, left: 5 })).toBe(false);
   });
 });
 

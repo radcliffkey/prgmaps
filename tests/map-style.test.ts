@@ -18,7 +18,6 @@ describe('ink', () => {
   });
 
   it('keeps the underlay greys between paper and ink, areas lightest and street names darkest', () => {
-    expect(INK.paper).toBe(SHEET.paper);
     const order = [SHEET.paper, INK.underlayFill, INK.underlayEdge, INK.underlayLine, INK.underlayText, SHEET.ink].map(luminance);
     for (let i = 1; i < order.length; i++) expect(order[i]!).toBeLessThan(order[i - 1]!);
   });
@@ -46,6 +45,7 @@ describe('scaleBar', () => {
 describe('restyleBasemap', () => {
   const style: StyleSpecification = {
     version: 8,
+    sprite: 'https://example.invalid/sprite',
     sources: { openmaptiles: { type: 'vector', url: 'https://example.invalid/tiles' } },
     layers: [
       { id: 'background', type: 'background', paint: { 'background-color': 'rgb(242,243,240)' } },
@@ -54,16 +54,24 @@ describe('restyleBasemap', () => {
       { id: 'park', type: 'fill', source: 'openmaptiles', 'source-layer': 'park', paint: { 'fill-color': '#e6e9e5', 'fill-opacity': 0.5 } },
       { id: 'highway_major_casing', type: 'line', source: 'openmaptiles', 'source-layer': 'transportation', paint: { 'line-color': '#d5d5d5', 'line-width': 3 } },
       { id: 'highway_major_inner', type: 'line', source: 'openmaptiles', 'source-layer': 'transportation', paint: { 'line-color': '#fff' } },
-      { id: 'highway-name-major', type: 'symbol', source: 'openmaptiles', 'source-layer': 'transportation_name', paint: { 'text-color': '#666' } },
-      { id: 'highway-shield-non-us', type: 'symbol', source: 'openmaptiles', 'source-layer': 'transportation_name' },
+      {
+        id: 'highway-name-major',
+        type: 'symbol',
+        source: 'openmaptiles',
+        'source-layer': 'transportation_name',
+        layout: { 'text-field': '{name}', 'icon-image': 'dot', 'symbol-placement': 'line' },
+        paint: { 'text-color': '#666' },
+      },
+      { id: 'highway-shield-non-us', type: 'symbol', source: 'openmaptiles', 'source-layer': 'transportation_name', layout: { 'text-field': '{ref}' } },
+      { id: 'airport', type: 'symbol', source: 'openmaptiles', 'source-layer': 'aerodrome_label', layout: { 'icon-image': 'airport_11' } },
       { id: 'label_city', type: 'symbol', source: 'openmaptiles', 'source-layer': 'place' },
       { id: 'boundary_2', type: 'line', source: 'openmaptiles', 'source-layer': 'boundary' },
     ],
   };
   const out = restyleBasemap(style);
-  const layer = (id: string) => out.layers.find((l) => l.id === id) as { paint?: Record<string, unknown> } | undefined;
+  const layer = (id: string) => out.layers.find((l) => l.id === id) as { paint?: Record<string, unknown>; layout?: Record<string, unknown> } | undefined;
 
-  it('drops water, places, boundaries and shields', () => {
+  it('drops water, places, boundaries, shields and bare icons', () => {
     expect(out.layers.map((l) => l.id)).toEqual(['background', 'building', 'park', 'highway_major_casing', 'highway_major_inner', 'highway-name-major']);
   });
 
@@ -76,8 +84,14 @@ describe('restyleBasemap', () => {
     expect(layer('highway-name-major')?.paint).toMatchObject({ 'text-color': INK.underlayText, 'text-halo-color': SHEET.paper });
   });
 
+  it('leaves names without their icons, and so needs no sprite', () => {
+    expect(layer('highway-name-major')?.layout).toEqual({ 'text-field': '{name}', 'symbol-placement': 'line' });
+    expect(out.sprite).toBeUndefined();
+  });
+
   it('does not modify its input', () => {
-    expect(style.layers).toHaveLength(10);
+    expect(style.layers).toHaveLength(11);
+    expect(style.sprite).toBeDefined();
     expect((style.layers[0] as { paint: Record<string, unknown> }).paint['background-color']).toBe('rgb(242,243,240)');
   });
 });

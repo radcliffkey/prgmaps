@@ -14,6 +14,7 @@ const PAPER_LINE_IDS = /inner|dashline|pier/;
  * The basemap recoloured as a faint grey underlay on the paper sheet: one grey for areas, a
  * slightly darker one for their edges, a darker one again for road and rail edges, paper for
  * the cores, and quiet street names. Widths, filters and zoom ranges stay as the style has them.
+ * Icons go, and with them the sprite, which MapLibre would otherwise fetch on every start.
  */
 export function restyleBasemap(style: StyleSpecification): StyleSpecification {
   const layers = style.layers.flatMap((layer): LayerSpecification[] => {
@@ -35,23 +36,28 @@ export function restyleBasemap(style: StyleSpecification): StyleSpecification {
         ];
       case 'line':
         return [{ ...layer, paint: { ...layer.paint, 'line-color': PAPER_LINE_IDS.test(layer.id) ? INK.paper : INK.underlayLine } }];
-      case 'symbol':
+      case 'symbol': {
+        // Names only: without their icons the style needs no sprite.
+        const { 'icon-image': _icon, ...layout } = layer.layout ?? {};
+        if (!('text-field' in layout)) return [];
         return [
           {
             ...layer,
+            layout,
             paint: {
               ...layer.paint,
               'text-color': INK.underlayText,
               'text-halo-color': INK.paper,
               'text-halo-width': 1,
               'text-halo-blur': 0,
-              'icon-opacity': 0,
             },
           },
         ];
+      }
       default:
         return [layer];
     }
   });
-  return { ...style, layers };
+  const { sprite: _sprite, ...rest } = style;
+  return { ...rest, layers };
 }

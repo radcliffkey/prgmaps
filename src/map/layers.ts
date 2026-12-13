@@ -15,8 +15,6 @@ export const SRC = {
   kuPoints: 'ku-points',
   borders: 'district-borders',
   outline: 'prague-outline',
-  /** The red hatch of the active district, drawn from its merged outline. */
-  activeHatch: 'active-hatch',
   active: 'active-outline',
   districtPoints: 'district-points',
   mc: 'mc',
@@ -67,7 +65,11 @@ const DISTRICT_DETAIL_ZOOM = 11.5;
 /** From this zoom district labels shrink to a small badge with the name beside it (the k.ú. labels take over). */
 const DISTRICT_DOT_ZOOM = 12.3;
 
-/** Distance of a district name from the centre of its badge, in ems: below it, and beside the small one. */
+/**
+ * Distance of a district name from the centre of its badge, in ems: below it, and beside the
+ * small one. With the padding, just enough for the name to clear the badge's collision box
+ * (RADIUS in districtLabels.ts).
+ */
 const NAME_OFFSET = 1.35;
 const NAME_OFFSET_DOT = 1;
 const NAME_PADDING = 2;
@@ -158,6 +160,11 @@ const kuLabelPaint: SymbolLayerSpecification['paint'] = {
 /** Line width growing from `at10` px at zoom 10 to `at14` px at zoom 14. */
 const width = (at10: number, at14: number): ExpressionSpecification => ['interpolate', ['linear'], ['zoom'], 10, at10, 14, at14];
 
+/**
+ * Adds our sources and layers: the graticule right above the paper; tint, hatches and river
+ * below the basemap's first symbol layer; lines and labels on top. The sources that depend on
+ * the plan start empty (sync.ts fills them).
+ */
 export function addLayers(map: MapLibreMap, data: Dataset): void {
   addHatchImages(map);
   map.addSource(SRC.ku, { type: 'geojson', data: kuPolygons(data) });
@@ -231,8 +238,7 @@ export function addLayers(map: MapLibreMap, data: Dataset): void {
       type: 'fill',
       source: SRC.active,
       paint: {
-        // hatchImageId(hatch, true)
-        'fill-pattern': ['concat', 'hatch-', ['to-string', ['get', 'hatch']], '-red'],
+        'fill-pattern': ['get', 'pattern'],
         'fill-opacity': activeHatchOpacity(false),
         'fill-antialias': false,
       },

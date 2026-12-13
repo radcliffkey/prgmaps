@@ -77,12 +77,13 @@ preset's district populations therefore differ from the official ones.
 ```
 scripts/            data pipeline (tsx): sources.ts, build-data.ts, lib/{fetch,population,overlay,validate,log}.ts
 src/data/           data types and loading (TopoJSON → runtime dataset with adjacency)
-src/geo/            small geometry helpers (label point, point-in-polygon, bbox)
+src/geo/            small geometry helpers (label point, point-in-polygon, bbox, graticule)
 src/state/          pure, unit-tested state: plan reducer, undo history, selectors,
-                    contiguity, colours, presets, share-link / JSON codec, persistence
-src/map/            MapLibre GL: map creation, layers, state → map sync, interaction, district labels
+                    contiguity, colours, hatches, presets, share-link / JSON codec, persistence
+src/map/            MapLibre GL: map creation, basemap restyle, layers, hatch images, state → map sync,
+                    interaction, district labels, scale bar, graticule labels
 src/ui/             Preact components, Czech strings, formatting, keyboard shortcuts
-src/styles/         CSS (design tokens + app styles)
+src/styles/         CSS (design tokens, fonts, app and map styles) and sheet.ts, the colours shared with the map
 tests/              vitest unit tests
 ```
 
@@ -105,9 +106,9 @@ tests/              vitest unit tests
 
 ## Bundle size
 
-`npm run build` (Vite 8, production): app `index.js` 87 kB (33 kB gzip), MapLibre in its
-own chunk 1 084 kB (299 kB gzip), MapLibre worker 525 kB (151 kB gzip), CSS 20 + 71 kB
-(5 + 10 kB gzip).
+`npm run build` (Vite 8, production): app `index.js` 101 kB (38 kB gzip), MapLibre in its
+own chunk 1 084 kB (299 kB gzip), MapLibre worker 525 kB (151 kB gzip), CSS 34 + 71 kB
+(7 + 10 kB gzip), 12 font files 200 kB.
 Data: `ku.topo.json` 76 kB (27 kB gzip), `mc.geojson` 57 kB (15 kB gzip).
 
 ## Licence

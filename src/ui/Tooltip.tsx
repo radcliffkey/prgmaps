@@ -2,13 +2,12 @@ import type { JSX } from 'preact';
 import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { HoverInfo } from '../map/interaction';
 import type { Observable } from '../state/observable';
-import { districtNumber } from '../state/selectors';
 import { useApp } from './context';
 import { formatPeopleShort, formatPercent0 } from './format';
 import { useHistory, useObservable } from './hooks';
 import { CloseIcon } from './icons';
 import { S } from './strings';
-import { Swatch } from './swatch';
+import { DistrictKey } from './swatch';
 
 const OFFSET = 16;
 const EDGE = 8;
@@ -78,8 +77,7 @@ function TooltipBody({ info, onClose }: { info: HoverInfo; onClose(): void }): J
       <div class="tooltip-district">
         {owner ? (
           <>
-            <span class="district-no">{districtNumber(plan, owner.id)}</span>
-            <Swatch color={owner.color} active={owner.id === activeId} />
+            <DistrictKey plan={plan} district={owner} active={owner.id === activeId} />
             <span class="tooltip-owner">{owner.name}</span>
           </>
         ) : (

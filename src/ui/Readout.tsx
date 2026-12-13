@@ -1,14 +1,13 @@
 import type { JSX } from 'preact';
 import type { Observable } from '../state/observable';
-import { districtNumber } from '../state/selectors';
 import { useApp } from './context';
 import { useHistory, useObservable } from './hooks';
 import { S } from './strings';
-import { Swatch } from './swatch';
+import { DistrictKey } from './swatch';
 
 function ReadoutBody({ index }: { index: number }): JSX.Element | null {
   const { store, data } = useApp();
-  const { plan } = useHistory(store).present;
+  const { plan, activeId } = useHistory(store).present;
   const ku = data.kus[index];
   if (!ku) return null;
   const owner = plan.districts.find((d) => d.id === plan.assign[ku.kod]);
@@ -19,9 +18,8 @@ function ReadoutBody({ index }: { index: number }): JSX.Element | null {
       <strong class="readout-name">{ku.nazev}</strong>
       {owner && (
         <span class="readout-district">
-          <span class="district-no">{districtNumber(plan, owner.id)}</span>
-          <Swatch color={owner.color} />
-          {owner.name}
+          <DistrictKey plan={plan} district={owner} active={owner.id === activeId} />
+          <span class="readout-owner">{owner.name}</span>
         </span>
       )}
     </div>

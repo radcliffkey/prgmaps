@@ -1,13 +1,15 @@
 import type { JSX, RefObject } from 'preact';
+import { useRef } from 'preact/hooks';
 import type { History } from '../state/history';
-import { districtNumber, planStats } from '../state/selectors';
+import type { DistrictId } from '../state/types';
+import { planStats } from '../state/selectors';
 import { useApp } from './context';
 import { DistrictList } from './DistrictList';
 import { formatPeopleShort, formatPercent } from './format';
 import { ChevronIcon, CloseIcon, PlusIcon } from './icons';
 import { S } from './strings';
 import { Summary } from './Summary';
-import { Swatch } from './swatch';
+import { DistrictKey } from './swatch';
 
 const REPO_URL = 'https://github.com/radcliffkey/prgmaps';
 
@@ -31,8 +33,7 @@ function CollapsedSummary({ history }: { history: History }): JSX.Element {
   if (active) {
     return (
       <span class="sheet-summary">
-        <span class="district-no">{districtNumber(plan, active.id)}</span>
-        <Swatch color={active.color} active />
+        <DistrictKey plan={plan} district={active} active />
         <strong>{active.name}</strong> {formatPeopleShort(stats.byDistrict.get(active.id)?.pop ?? 0)}
       </span>
     );
@@ -73,6 +74,22 @@ export function Panel({ panelRef, history, mcNote, onDismissMcNote, mobile, coll
   const state = history.present;
   const stats = planStats(state.plan, data);
 
+  /** The district whose row the last single click in the list toggled. */
+  const clickedRowRef = useRef<DistrictId | null>(null);
+  // The list moves under the pointer when a click changes which row is open, so the second
+  // click of a double click may land on another row or on a delete button. It therefore never
+  // reaches what it landed on: after a click on a district's row it renames that district,
+  // anywhere else in the list it does nothing.
+  const onListClick = (e: MouseEvent): void => {
+    if (e.detail < 2) {
+      const row = e.target instanceof Element ? e.target.closest<HTMLElement>('.district-select') : null;
+      clickedRowRef.current = row?.dataset.district ?? null;
+      return;
+    }
+    e.stopPropagation();
+    if (e.detail === 2 && clickedRowRef.current !== null) commands.startRename(clickedRowRef.current);
+  };
+
   return (
     <aside ref={panelRef} class={`panel${collapsed ? ' is-collapsed' : ''}`} aria-label={S.appTitle}>
       <button
@@ -87,7 +104,7 @@ export function Panel({ panelRef, history, mcNote, onDismissMcNote, mobile, coll
         <ChevronIcon up={collapsed} />
       </button>
 
-      <div class="panel-scroll">
+      <div class="panel-scroll" onClickCapture={onListClick}>
         {mcNote !== null && (
           <div class="note" role="note">
             <p>{S.mcNote(data.mcSplitCount, mcNote, data.meta.mcCount)}</p>

@@ -13,7 +13,8 @@ export const PALETTE: readonly string[] = [
   '#fdb5b4', '#8fd5f8', '#91ddc2', '#cec0fd', '#c8d291', '#f8b4cd',
 ];
 
-const HUES = PALETTE.length / 2;
+/** Number of palette hues: each comes in a mid and a light tier. */
+export const HUES = PALETTE.length / 2;
 
 /** Neighbouring districts get colours at least this far apart in OKLab (unless the palette runs out). */
 export const MIN_NEIGHBOR_DISTANCE = 0.12;

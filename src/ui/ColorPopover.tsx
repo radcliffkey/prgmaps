@@ -25,6 +25,7 @@ export function ColorPopover({ color, onPick, onClose }: Props): JSX.Element {
   useDismiss(ref, onClose);
   // Once, when it opens: keep it inside the scrolling list (upwards where there is no room
   // below the row, shifted left where the screen is narrow), then focus the current pattern.
+  // Written to the element directly: its class and style must stay out of the JSX below.
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;

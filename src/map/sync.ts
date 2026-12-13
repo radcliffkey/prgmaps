@@ -7,8 +7,17 @@ import { hatchOf } from '../state/hatch';
 import { colorOf } from '../state/colors';
 import { planStats } from '../state/selectors';
 import type { AppState, DistrictId } from '../state/types';
-import { addBadgeImages, districtLabels, DistrictShapes, redrawBadgeImages, removeOtherBadgeImages, type BadgeImages } from './districtLabels';
-import { badgeFontLoaded, badgeFontReady } from './fonts';
+import {
+  addBadgeImages,
+  districtLabels,
+  DistrictShapes,
+  membershipKey,
+  redrawBadgeImages,
+  removeOtherBadgeImages,
+  type BadgeImages,
+} from './districtLabels';
+import { badgeFontLoaded } from './fonts';
+import { hatchImageId } from './hatchImages';
 import { EMPTY_FC, SRC } from './layers';
 
 function setData(map: MapLibreMap, id: string, data: GeoJSON): void {
@@ -51,14 +60,12 @@ export function createMapSync(map: MapLibreMap, data: Dataset): (prev: AppState 
   const kuObject = data.topology.objects.ku;
   let activeKey: string | null = null;
   let labelsJson = '';
-  let shownImages: BadgeImages = new Map();
+  let shownImages: BadgeImages = new Set();
 
   // Badges drawn before the font arrived used a fallback face: redraw them all once it is there.
-  if (!badgeFontReady()) {
-    void badgeFontLoaded().then(() => {
-      if (!map._removed) redrawBadgeImages(map);
-    });
-  }
+  void badgeFontLoaded().then(() => {
+    if (!map._removed) redrawBadgeImages(map);
+  });
 
   return (prev, next) => {
     if (prev && prev.plan === next.plan && prev.activeId === next.activeId) return;
@@ -71,20 +78,20 @@ export function createMapSync(map: MapLibreMap, data: Dataset): (prev: AppState 
       map.setFeatureState({ source: SRC.ku, id: i }, { ...v });
     });
 
-    // First of the source updates: the active district's red hatch comes from this one, and
-    // until it lands its newly added k.ú. show their tint only.
+    // First of the source updates: the active district's red hatch comes from this one; until
+    // it lands, its newly added k.ú. show their ink hatch (see hatchOpacity in layers.ts).
     const stats = planStats(next.plan, data);
     const activeCodes = next.activeId === null ? [] : (stats.byDistrict.get(next.activeId)?.codes ?? []);
     const activeColor = next.activeId === null ? undefined : nextColors.get(next.activeId);
     const activeHatch = activeColor === undefined ? -1 : hatchOf(activeColor).id;
-    const key = activeCodes.length > 0 ? `${activeHatch}:${[...activeCodes].sort().join(',')}` : null;
+    const key = activeCodes.length > 0 ? `${activeHatch}:${membershipKey(activeCodes)}` : null;
     if (key !== activeKey) {
       activeKey = key;
       setData(
         map,
         SRC.active,
         activeCodes.length > 0
-          ? { type: 'Feature', properties: { hatch: activeHatch }, geometry: shapes.geometry(activeCodes) }
+          ? { type: 'Feature', properties: { pattern: hatchImageId(activeHatch, true) }, geometry: shapes.geometry(activeCodes) }
           : EMPTY_FC,
       );
     }
@@ -101,7 +108,7 @@ export function createMapSync(map: MapLibreMap, data: Dataset): (prev: AppState 
       labelsJson = json;
       addBadgeImages(map, images);
       // Images of the labels shown until now may still be drawn until the new data is laid out.
-      removeOtherBadgeImages(map, new Map([...shownImages, ...images]));
+      removeOtherBadgeImages(map, new Set([...shownImages, ...images]));
       setData(map, SRC.districtPoints, labels);
       shownImages = images;
     }
